@@ -11,7 +11,7 @@ views:
         image: /local/floorplans/main.jpg
         elements:
           - type: image
-            entity: input_boolean.abodeupdate
+            entity: input_boolean.alarm_automation
             tap_action:
               action: toggle
             state_image:
@@ -56,7 +56,7 @@ views:
               width: 7%
             # Kitchen
           - type: image
-            entity: light.kitchen_lights
+            entity: light.kitchen
             tap_action:
               action: toggle
             image: /local/icons/light_bulb_off.png
@@ -71,12 +71,12 @@ views:
               width: 7%
               padding: 50px 50px 100px 50px
           - type: state-icon
-            entity: binary_sensor.water_leak_sensor_158d00027b0db6
+            entity: binary_sensor.kitchen_leak
             style:
               top: 42%
               left: 21%
           - type: state-icon
-            entity: binary_sensor.water_leak_sensor_158d00024bfa97
+            entity: binary_sensor.powder_room_leak
             style:
               top: 62%
               left: 22%
@@ -91,7 +91,7 @@ views:
               width: 7%
               transform: none
           - type: image
-            entity: camera.patio
+            entity: camera.sunroom_sunroom
             image: /local/icons/camera_patio_streaming.png
             state_image:
               'recording': /local/icons/camera_patio_recording.png
@@ -101,7 +101,7 @@ views:
               width: 7%
               transform: none
           - type: image
-            entity: camera.backyard
+            entity: camera.pergola_pergola
             image: /local/icons/camera_backyard_streaming.png
             state_image:
               'recording': /local/icons/camera_backyard_recording.png
@@ -189,17 +189,17 @@ views:
               # 'height': 20px
               # 'opacity': 0.8
           - type: state-icon
-            entity: binary_sensor.motion_sensor_158d00016daecc
+            entity: binary_sensor.living_room_motion
             style:
               top: 27%
               left: 50%
           - type: state-icon
-            entity: binary_sensor.back_door
+            entity: binary_sensor.back_door_entry_door
             style:
               top: 17%
               left: 15%
           - type: image
-            entity: media_player.sammytv
+            entity: media_player.living_room_tv
             tap_action:
               action: toggle
             image: /local/icons/tv_off2.png
@@ -215,12 +215,12 @@ views:
               padding: 10px 0 10px 30px
             # Guest Room
           - type: state-icon
-            entity: binary_sensor.motion_sensor_158d0001a1f2ab
+            entity: binary_sensor.guest_room_motion
             style:
               top: 27%
               left: 85%
           - type: state-icon
-            entity: binary_sensor.water_leak_sensor_158d0001bb788c
+            entity: binary_sensor.guest_bathroom_leak
             style:
               top: 42%
               left: 85%
@@ -247,13 +247,13 @@ views:
               width: 7%
               padding: 10px
           - type: state-icon
-            entity: binary_sensor.front_door_motion_2
+            entity: binary_sensor.g4_doorbell_pro_motion
             style:
               top: 95%
               left: 32%
             # Garage
           - type: state-icon
-            entity: binary_sensor.door_window_sensor_158d0001bf26df
+            entity: binary_sensor.mud_room_door_4
             style:
               top: 64%
               left: 56%
@@ -272,6 +272,11 @@ views:
               left: 78%
               width: 7%
               padding: 10px
+          - type: state-icon
+            entity: binary_sensor.garage_water_moisture
+            style:
+              top: 50%
+              left: 94%
           - type: image
             entity: switch.driveway
             tap_action:
@@ -317,7 +322,17 @@ views:
               font-family: Helvetica
               display: block
               overflow: hidden
-
+          - type: state-icon
+            entity: binary_sensor.sunroom_motion_3
+            style:
+              top: 10%
+              left: 16%
+          - type: state-icon
+            entity: binary_sensor.sun_room_entry_door
+            style:
+              top: 7%
+              left: 20%
+              transform: rotate(-90deg)
             # Dining
           # - type: custom:thermostat-card
           #   entity: climate.downstairs
@@ -334,75 +349,12 @@ views:
             style:
               top: 89%
               left: 32%
-          # Room Detection Alok
-          - type: conditional
-            conditions:
-              - entity: sensor.alok_ble_room
-                state: 'livingroom'
-            elements:
-              - type: state-icon
-                entity: sensor.alok_ble_room
-                style:
-                  top: 23%
-                  left: 35%
-          - type: conditional
-            conditions:
-              - entity: sensor.alok_ble_room
-                state: 'study'
-            elements:
-              - type: state-icon
-                entity: sensor.alok_ble_room
-                style:
-                  top: 73%
-                  left: 49%
-          # Room Detection Rashmi
-          - type: conditional
-            conditions:
-              - entity: sensor.rashmi_ble_room
-                state: 'livingroom'
-            elements:
-              - type: state-icon
-                entity: sensor.rashmi_ble_room
-                style:
-                  top: 23%
-                  left: 44%
-          - type: conditional
-            conditions:
-              - entity: sensor.rashmi_ble_room
-                state: 'study'
-            elements:
-              - type: state-icon
-                entity: sensor.rashmi_ble_room
-                style:
-                  top: 87%
-                  left: 49%
-          # Room Detection Arnav
-          - type: conditional
-            conditions:
-              - entity: sensor.arnav_ble_room
-                state: 'livingroom'
-            elements:
-              - type: state-icon
-                entity: sensor.arnav_ble_room
-                style:
-                  top: 23%
-                  left: 57%
-          - type: conditional
-            conditions:
-              - entity: sensor.arnav_ble_room
-                state: 'study'
-            elements:
-              - type: state-icon
-                entity: sensor.arnav_ble_room
-                style:
-                  top: 87%
-                  left: 49%
       - type: picture-elements
         # title: Second Level
         image: /local/floorplans/second.jpg
         elements:
           - type: state-icon
-            entity: binary_sensor.motion_sensor_158d00016612af
+            entity: binary_sensor.upstairs_motion_sensor
             style:
               top: 40%
               left: 35%
@@ -418,18 +370,10 @@ views:
           #     width: 50px
           #     height: 50px
           - type: state-icon
-            entity: binary_sensor.motion_sensor_158d00016c53bf
+            entity: binary_sensor.master_motion
             style:
               top: 55%
               left: 80%
-          - type: state-label
-            entity: sensor.illumination_158d00016c53bf
-            style:
-              top: 78%
-              left: 80%
-              text-align: center
-              font-size: 12px
-              color: black
           - type: image
             entity: light.master_lights
             tap_action:
@@ -479,10 +423,15 @@ views:
               left: 16%
               width: 7%
               padding: 50px 50px 100px 50px
+          - type: state-icon
+            entity: binary_sensor.kids_room_moisture
+            style:
+              top: 63%
+              left: 12%
 
             # Laundry
           - type: state-icon
-            entity: binary_sensor.water_leak_sensor_158d0001d77800
+            entity: binary_sensor.laundry_leak
             style:
               top: 25%
               left: 66%
@@ -497,138 +446,97 @@ views:
           #     left: 15%
           #     width: 50px
           #     height: 50px
-          # Room Detection Alok
-          - type: conditional
-            conditions:
-              - entity: sensor.alok_ble_room
-                state: 'master'
-            elements:
-              - type: state-icon
-                entity: sensor.alok_ble_room
-                style:
-                  top: 66%
-                  left: 73%
-          # Room Detection Rashmi
-          - type: conditional
-            conditions:
-              - entity: sensor.rashmi_ble_room
-                state: 'master'
-            elements:
-              - type: state-icon
-                entity: sensor.rashmi_ble_room
-                style:
-                  top: 66%
-                  left: 86%
-          # Room Detection Arnav
-          - type: conditional
-            conditions:
-              - entity: sensor.arnav_ble_room
-                state: 'master'
-            elements:
-              - type: state-icon
-                entity: sensor.arnav_ble_room
-                style:
-                  top: 66%
-                  left: 86%
-      - type: 'custom:config-template-card'
-        entities:
-          - sensor.nasdaq_futures_change
-          - sensor.dow_futures_change
-          - sensor.s_p_futures_change
-          - sensor.portfoliochange2
-        variables:
-          - parseFloat(states['sensor.portfoliochange2'].state)
-          - parseFloat(states['sensor.dow_futures_change_pct'].state)
-          - parseFloat(states['sensor.s_p_futures_change_pct'].state)
-          - parseFloat(states['sensor.nasdaq_futures_change_pct'].state)
-        card:
-          type: 'custom:hui-entities-card'
-          title: Investments
-          show_header_toggle: false
-          entities:
-            - sensor.pc_networth
-            - type: custom:card-modder
-              entity: sensor.pc_investment
-              style:
-                --paper-item-icon-color: "${vars[0] < 0 ? 'rgb(194, 39, 45)' : 'rgb(37, 145, 60)'}"
-              card:
-                type: "custom:secondaryinfo-entity-row"
-                entity: sensor.pc_investment
-                secondary_info: "${'Change: ' + vars[0]}"
-                icon: "${vars[0] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
-            - type: custom:card-modder
-              entity: sensor.dow_futures
-              style:
-                --paper-item-icon-color: "${
-                  vars[1] < -2.5 ? 'rgb(151, 26, 30)' :
-                  vars[1] < -2.0 ? 'rgb(194, 39, 45)' :
-                  vars[1] < -1.5 ? 'rgb(236, 27, 33)' :
-                  vars[1] < -1.0 ? 'rgb(244, 101, 35)' :
-                  vars[1] < -0.5 ? 'rgb(248, 147, 29)' :
-                  vars[1] < 0 ? 'rgb(255, 194, 15)' :
-                  vars[1] = 0 ? 'rgb(20, 142, 153)' :
-                  vars[1] < 0.5 ? 'rgb(202, 219, 43)' :
-                  vars[1] < 1.0 ? 'rgb(142, 198, 65)' :
-                  vars[1] < 1.5 ? 'rgb(106, 158, 47)' :
-                  vars[1] < 2 ? 'rgb(37, 145, 60)' : 'rgb(0, 111, 58)'}"
-              card:
-                type: "custom:secondaryinfo-entity-row"
-                entity: sensor.dow_futures
-                secondary_info: "${'Change: ' + states['sensor.dow_futures_change'].state + ' (' +  vars[1] + '%)'}"
-                icon: "${vars[1] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
-            - type: custom:card-modder
-              entity: sensor.s_p_futures
-              style:
-                --paper-item-icon-color: "${
-                  vars[2] < -2.5 ? 'rgb(151, 26, 30)' :
-                  vars[2] < -2.0 ? 'rgb(194, 39, 45)' :
-                  vars[2] < -1.5 ? 'rgb(236, 27, 33)' :
-                  vars[2] < -1.0 ? 'rgb(244, 101, 35)' :
-                  vars[2] < -0.5 ? 'rgb(248, 147, 29)' :
-                  vars[2] < 0 ? 'rgb(255, 194, 15)' :
-                  vars[2] = 0 ? 'rgb(20, 142, 153)' :
-                  vars[2] < 0.5 ? 'rgb(202, 219, 43)' :
-                  vars[2] < 1.0 ? 'rgb(142, 198, 65)' :
-                  vars[2] < 1.5 ? 'rgb(106, 158, 47)' :
-                  vars[2] < 2 ? 'rgb(37, 145, 60)' : 'rgb(0, 111, 58)'}"
-              card:
-                type: "custom:secondaryinfo-entity-row"
-                entity: sensor.s_p_futures
-                secondary_info: "${'Change: ' + states['sensor.s_p_futures_change'].state + ' (' +  vars[2] + '%)'}"
-                icon: "${vars[2] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
-            - type: custom:card-modder
-              entity: sensor.nasdaq_futures
-              style:
-                --paper-item-icon-color: "${
-                  vars[3] < -2.5 ? 'rgb(151, 26, 30)' :
-                  vars[3] < -2.0 ? 'rgb(194, 39, 45)' :
-                  vars[3] < -1.5 ? 'rgb(236, 27, 33)' :
-                  vars[3] < -1.0 ? 'rgb(244, 101, 35)' :
-                  vars[3] < -0.5 ? 'rgb(248, 147, 29)' :
-                  vars[3] < 0 ? 'rgb(255, 194, 15)' :
-                  vars[3] = 0 ? 'rgb(20, 142, 153)' :
-                  vars[3] < 0.5 ? 'rgb(202, 219, 43)' :
-                  vars[3] < 1.0 ? 'rgb(142, 198, 65)' :
-                  vars[3] < 1.5 ? 'rgb(106, 158, 47)' :
-                  vars[3] < 2 ? 'rgb(37, 145, 60)' : 'rgb(0, 111, 58)'}"
-              card:
-                type: "custom:secondaryinfo-entity-row"
-                entity: sensor.nasdaq_futures
-                secondary_info: "${'Change: ' + states['sensor.nasdaq_futures_change'].state + ' (' +  vars[3] + '%)'}"
-                icon: "${vars[3] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
-            - sensor.10_year_treasury
+      # - type: 'custom:config-template-card'
+      #   entities:
+      #     - sensor.nasdaq_futures_change
+      #     - sensor.dow_futures_change
+      #     - sensor.s_p_futures_change
+      #     - sensor.portfoliochange2
+      #   variables:
+      #     - parseFloat(states['sensor.portfoliochange2'].state)
+      #     - parseFloat(states['sensor.dow_futures_change_pct'].state)
+      #     - parseFloat(states['sensor.s_p_futures_change_pct'].state)
+      #     - parseFloat(states['sensor.nasdaq_futures_change_pct'].state)
+      #   card:
+      #     type: 'custom:hui-entities-card'
+      #     title: Investments
+      #     show_header_toggle: false
+      #     entities:
+      #       - sensor.pc_networth
+      #       - type: custom:card-modder
+      #         entity: sensor.pc_investment
+      #         style:
+      #           --paper-item-icon-color: "${vars[0] < 0 ? 'rgb(194, 39, 45)' : 'rgb(37, 145, 60)'}"
+      #         card:
+      #           type: "custom:secondaryinfo-entity-row"
+      #           entity: sensor.pc_investment
+      #           secondary_info: "${'Change: ' + vars[0]}"
+      #           icon: "${vars[0] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
+      #       - type: custom:card-modder
+      #         entity: sensor.dow_futures
+      #         style:
+      #           --paper-item-icon-color: "${
+      #             vars[1] < -2.5 ? 'rgb(151, 26, 30)' :
+      #             vars[1] < -2.0 ? 'rgb(194, 39, 45)' :
+      #             vars[1] < -1.5 ? 'rgb(236, 27, 33)' :
+      #             vars[1] < -1.0 ? 'rgb(244, 101, 35)' :
+      #             vars[1] < -0.5 ? 'rgb(248, 147, 29)' :
+      #             vars[1] < 0 ? 'rgb(255, 194, 15)' :
+      #             vars[1] = 0 ? 'rgb(20, 142, 153)' :
+      #             vars[1] < 0.5 ? 'rgb(202, 219, 43)' :
+      #             vars[1] < 1.0 ? 'rgb(142, 198, 65)' :
+      #             vars[1] < 1.5 ? 'rgb(106, 158, 47)' :
+      #             vars[1] < 2 ? 'rgb(37, 145, 60)' : 'rgb(0, 111, 58)'}"
+      #         card:
+      #           type: "custom:secondaryinfo-entity-row"
+      #           entity: sensor.dow_futures
+      #           secondary_info: "${'Change: ' + states['sensor.dow_futures_change'].state + ' (' +  vars[1] + '%)'}"
+      #           icon: "${vars[1] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
+      #       - type: custom:card-modder
+      #         entity: sensor.s_p_futures
+      #         style:
+      #           --paper-item-icon-color: "${
+      #             vars[2] < -2.5 ? 'rgb(151, 26, 30)' :
+      #             vars[2] < -2.0 ? 'rgb(194, 39, 45)' :
+      #             vars[2] < -1.5 ? 'rgb(236, 27, 33)' :
+      #             vars[2] < -1.0 ? 'rgb(244, 101, 35)' :
+      #             vars[2] < -0.5 ? 'rgb(248, 147, 29)' :
+      #             vars[2] < 0 ? 'rgb(255, 194, 15)' :
+      #             vars[2] = 0 ? 'rgb(20, 142, 153)' :
+      #             vars[2] < 0.5 ? 'rgb(202, 219, 43)' :
+      #             vars[2] < 1.0 ? 'rgb(142, 198, 65)' :
+      #             vars[2] < 1.5 ? 'rgb(106, 158, 47)' :
+      #             vars[2] < 2 ? 'rgb(37, 145, 60)' : 'rgb(0, 111, 58)'}"
+      #         card:
+      #           type: "custom:secondaryinfo-entity-row"
+      #           entity: sensor.s_p_futures
+      #           secondary_info: "${'Change: ' + states['sensor.s_p_futures_change'].state + ' (' +  vars[2] + '%)'}"
+      #           icon: "${vars[2] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
+      #       - type: custom:card-modder
+      #         entity: sensor.nasdaq_futures
+      #         style:
+      #           --paper-item-icon-color: "${
+      #             vars[3] < -2.5 ? 'rgb(151, 26, 30)' :
+      #             vars[3] < -2.0 ? 'rgb(194, 39, 45)' :
+      #             vars[3] < -1.5 ? 'rgb(236, 27, 33)' :
+      #             vars[3] < -1.0 ? 'rgb(244, 101, 35)' :
+      #             vars[3] < -0.5 ? 'rgb(248, 147, 29)' :
+      #             vars[3] < 0 ? 'rgb(255, 194, 15)' :
+      #             vars[3] = 0 ? 'rgb(20, 142, 153)' :
+      #             vars[3] < 0.5 ? 'rgb(202, 219, 43)' :
+      #             vars[3] < 1.0 ? 'rgb(142, 198, 65)' :
+      #             vars[3] < 1.5 ? 'rgb(106, 158, 47)' :
+      #             vars[3] < 2 ? 'rgb(37, 145, 60)' : 'rgb(0, 111, 58)'}"
+      #         card:
+      #           type: "custom:secondaryinfo-entity-row"
+      #           entity: sensor.nasdaq_futures
+      #           secondary_info: "${'Change: ' + states['sensor.nasdaq_futures_change'].state + ' (' +  vars[3] + '%)'}"
+      #           icon: "${vars[3] > 0 ? 'mdi:arrow-up-bold-circle' : 'mdi:arrow-down-bold-circle' }"
+      #       - sensor.10_year_treasury
       - type: entities
         title: Information
         show_header_toggle: false
         entities:
-          - entity: sensor.morning_commute
-            tap_action:
-              action: url
-              url_path: !secret google_maps_morning_commute
-          - entity: sensor.alok_to_home
-            tap_action:
-              action: url
-              url_path: !secret google_maps_evening_commute
           - sensor.plex
           - sensor.usdinr
           - type: cast
@@ -638,19 +546,30 @@ views:
       - type: entities
         title: Lights
         entities:
-          - entity: light.gateway_light_34ce00813670
+          - entity: light.living_room_lights
+            toggle: true
+          - entity: light.sunroom_lights
+            state_header: Light
+            type: custom:multiple-entity-row
+            entities:
+              - entity: input_boolean.sunroomeffects
+                name: Colorloop
+                toggle: true
+            toggle: true
+          - entity: light.deck_floor
             type: custom:slider-entity-row
             toggle: true
-          - entity: light.kitchen_lights
-            type: custom:slider-entity-row
+          - entity: group.deck_wall_lights
+            state_header: Light
+            type: custom:multiple-entity-row
+            entities:
+              - entity: input_boolean.deckeffects
+                name: Colorloop
+                toggle: true
             toggle: true
-          - entity: light.lifx3
-            type: custom:slider-entity-row
+          - entity: light.pergola
             toggle: true
-          - entity: light.lifxnrguest
-            type: custom:slider-entity-row
-            toggle: true
-          - entity: light.lifxnrkitchen
+          - entity: light.kitchen
             type: custom:slider-entity-row
             toggle: true
           - type: divider
@@ -664,16 +583,13 @@ views:
             type: custom:slider-entity-row
             toggle: true
           - type: divider
-          - entity: light.wb4_d_2
+          - entity: light.wb4_d
             type: custom:slider-entity-row
             toggle: true
           - entity: light.wb4_d_3
             type: custom:slider-entity-row
             toggle: true
-          - entity: light.wb4_d
-            type: custom:slider-entity-row
-            toggle: true
-          - entity: light.wb4_d_4
+          - entity: light.kp1
             type: custom:slider-entity-row
             toggle: true
       - type: entities
@@ -689,20 +605,33 @@ views:
             state_color: true
             secondary_info: last-changed
             entities:
-              - attribute: current_power_w
+              - entity: sensor.wemoinsight_current_power
                 unit: w
                 name: Power
           - entity: switch.smart_wifi
             type: custom:multiple-entity-row
-            name: Kasa Plug 1
+            name: Kasa Office
             toggle: True
             state_color: true
             secondary_info: last-changed
             entities:
-              - entity: sensor.smart_wifi_current
+              - entity: sensor.kasa_smart_plug_2_current
                 unit: A
                 name: Current
-              - entity: sensor.smart_wifi_current_consumption
+              - entity: sensor.kasa_smart_plug_2_current_consumption
+                unit: w
+                name: Power
+          - entity: switch.kasa_plug_3
+            type: custom:multiple-entity-row
+            name: Kasa 3
+            toggle: True
+            state_color: true
+            secondary_info: last-changed
+            entities:
+              - entity: sensor.kasa_plug_3_current
+                unit: A
+                name: Current
+              - entity: sensor.kasa_plug_3_current_consumption
                 unit: w
                 name: Power
           - entity: switch.aeon_switch
@@ -713,9 +642,9 @@ views:
             state_color: true
           - entity: switch.study_fan
             type: "custom:secondaryinfo-entity-row"
-            secondary_info: '[[ sensor.rpi_cpu_thermal_1_temperature ]] °F'
+            secondary_info: '[[ sensor.rpi_cpu_thermal_1_temperature ]] Â°F'
             state_color: true
-          - entity: switch.smart_socket_4
+          - entity: switch.attic_switch_socket
             state_color: true
           - entity: switch.smart_socket_5
             state_color: true
@@ -723,35 +652,32 @@ views:
             state_color: true
       - type: vertical-stack
         cards:
-          - type: alarm-panel
-            entity: alarm_control_panel.abode_homekit
-            name: Abode
-            states:
-              - arm_home
-              - arm_away
-          # - type: alarm-panel
-          #   entity: alarm_control_panel.arlohome
-          #   name: Arlo
-          #   states:
-          #     - arm_away
-          - type: alarm-panel
-            entity: alarm_control_panel.aarlo_arlohome
-            name: Aarlo
-            states:
-              - arm_home
-              - arm_away
-          - type: alarm-panel
-            entity: alarm_control_panel.alexa_guard_227b3
-            name: Alexa
-            states:
-              - arm_away
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                entity: alarm_control_panel.simplisafe_2
+                features:
+                  - type: "alarm-modes"
+                    modes:
+                      - armed_home
+                      - armed_away
+                      - disarmed
+                name: SimpliSafe
+                icon: mdi:shield-home
+                layout: vertical
+
       - type: entities
-        title: Ring Doorbell
+        title: Unifi Doorbell
         show_header_toggle: false
         entities:
-          - entity: binary_sensor.front_door_ding
+          - type: custom:mushroom-entity-card
+            entity: binary_sensor.front_door_doorbell
             secondary_info: last-changed
-          - entity: binary_sensor.front_door_motion_2
+            entity: binary_sensor.g4_doorbell_pro_motion
+            secondary_info: last-changed
+          - entity: binary_sensor.front_door_doorbell
+            secondary_info: last-changed
+          - entity: binary_sensor.g4_doorbell_pro_motion
             secondary_info: last-changed
       - type: horizontal-stack
         cards:
@@ -800,82 +726,241 @@ views:
                 entity_id: script.cast_cycle_cameras
             entity: script.cast_cycle_cameras
             icon: mdi:cast-connected
+      - type: vertical-stack
+        cards:
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                entity: climate.bedroom
+                features:
+                - type: "climate-hvac-modes"
+                  hvac_modes:
+                    - heat
+                    - cool
+                    - "off"
+                    - fan
+              - type: tile
+                entity: climate.upstairs
+                features:
+                - type: "climate-hvac-modes"
+                  hvac_modes:
+                    - heat
+                    - cool
+                    - "off"
+                    - fan
+          - type: horizontal-stack
+            cards:
+              - type: tile
+                entity: climate.downstairs
+                features:
+                - type: "climate-hvac-modes"
+                  hvac_modes:
+                    - heat
+                    - cool
+                    - "off"
+                    - fan
 
+      - type: horizontal-stack
+        cards:
+          - type: custom:mushroom-template-card
+            primary: Alok
+            secondary: |
+              {% set speed = states('sensor.alok_composite_speed') | float(0) %}
+              {% if speed > 1 %}
+                🚗 {{ speed | round(0) }} mph
+              {% elif is_state('person.alok', 'home') %}
+                Home
+              {% elif states('person.alok') not in ['unknown', 'unavailable', 'not_home'] %}
+                {{ states('person.alok') | replace('_', ' ') | title }}
+              {% else %}
+                Away
+              {% endif %}
+            picture: "{{ state_attr('person.alok', 'entity_picture') }}"
+            entity: person.alok
+            icon_color: |
+              {% set speed = states('sensor.alok_composite_speed') | float(0) %}
+              {% if speed > 1 %} orange
+              {% elif is_state('person.alok', 'home') %} green
+              {% else %} grey
+              {% endif %}
+            badge_icon: |
+              {% set speed = states('sensor.alok_composite_speed') | float(0) %}
+              {% if speed > 1 %} mdi:car
+              {% elif is_state('person.alok', 'home') %} mdi:home
+              {% else %} mdi:map-marker
+              {% endif %}
+            badge_color: |
+              {% set speed = states('sensor.alok_composite_speed') | float(0) %}
+              {% if speed > 1 %} orange
+              {% elif is_state('person.alok', 'home') %} green
+              {% else %} grey
+              {% endif %}
+            fill_container: true
+            tap_action:
+              action: more-info
+          - type: custom:mushroom-template-card
+            primary: Rashmi
+            secondary: |
+              {% set speed = states('sensor.rashmi_composite_speed') | float(0) %}
+              {% if speed > 1 %}
+                🚗 {{ speed | round(0) }} mph
+              {% elif is_state('person.rashmi', 'home') %}
+                Home
+              {% elif states('person.rashmi') not in ['unknown', 'unavailable', 'not_home'] %}
+                {{ states('person.rashmi') | replace('_', ' ') | title }}
+              {% else %}
+                Away
+              {% endif %}
+            picture: "{{ state_attr('person.rashmi', 'entity_picture') }}"
+            entity: person.rashmi
+            icon_color: |
+              {% set speed = states('sensor.rashmi_composite_speed') | float(0) %}
+              {% if speed > 1 %} orange
+              {% elif is_state('person.rashmi', 'home') %} green
+              {% else %} grey
+              {% endif %}
+            badge_icon: |
+              {% set speed = states('sensor.rashmi_composite_speed') | float(0) %}
+              {% if speed > 1 %} mdi:car
+              {% elif is_state('person.rashmi', 'home') %} mdi:home
+              {% else %} mdi:map-marker
+              {% endif %}
+            badge_color: |
+              {% set speed = states('sensor.rashmi_composite_speed') | float(0) %}
+              {% if speed > 1 %} orange
+              {% elif is_state('person.rashmi', 'home') %} green
+              {% else %} grey
+              {% endif %}
+            fill_container: true
+            tap_action:
+              action: more-info
+          - type: custom:mushroom-template-card
+            primary: Arnav
+            secondary: |
+              {% set speed = states('sensor.arnav_composite_speed') | float(0) %}
+              {% if speed > 1 %}
+                🚗 {{ speed | round(0) }} mph
+              {% elif is_state('person.arnav', 'home') %}
+                Home
+              {% elif states('person.arnav') not in ['unknown', 'unavailable', 'not_home'] %}
+                {{ states('person.arnav') | replace('_', ' ') | title }}
+              {% else %}
+                Away
+              {% endif %}
+            picture: "{{ state_attr('person.arnav', 'entity_picture') }}"
+            entity: person.arnav
+            icon_color: |
+              {% set speed = states('sensor.arnav_composite_speed') | float(0) %}
+              {% if speed > 1 %} orange
+              {% elif is_state('person.arnav', 'home') %} green
+              {% else %} grey
+              {% endif %}
+            badge_icon: |
+              {% set speed = states('sensor.arnav_composite_speed') | float(0) %}
+              {% if speed > 1 %} mdi:car
+              {% elif is_state('person.arnav', 'home') %} mdi:home
+              {% else %} mdi:map-marker
+              {% endif %}
+            badge_color: |
+              {% set speed = states('sensor.arnav_composite_speed') | float(0) %}
+              {% if speed > 1 %} orange
+              {% elif is_state('person.arnav', 'home') %} green
+              {% else %} grey
+              {% endif %}
+            fill_container: true
+            tap_action:
+              action: more-info
   - icon: mdi:weather-cloudy
     id: weather
     title: Weather
     cards:
-      - type: "custom:weather-card"
-        entity: weather.dark_sky
-        icons: '/local/icons/weather_icons/animated/'
+      - type: weather-forecast
+        entity: weather.home
+        show_forecast: true
       - type: entities
         title: Weather
         show_header_toggle: false
         entities:
-          - sensor.dark_sky_summary
-          - sensor.pollen_level
-          - sensor.cold_flu_risk
-          - sensor.dark_sky_hourly_summary
-          - sensor.dark_sky_daily_summary
+          - weather.home
       - type: custom:vertical-stack-in-card
         cards:
           - type: entities
             title: Room Sensors
             show_header_toggle: false
             entities:
-              - entity: sensor.illumination_158d00016612af
+              - entity: binary_sensor.guest_room_motion
                 type: custom:multiple-entity-row
-                name: Brightness
-                show_state: false
-                entities:
-                  - entity: sensor.illumination_158d00016612af
-                    name: Upstairs
-                  - entity: sensor.illumination_34ce00813670
-                    name: Living Room
-                  - entity: sensor.illumination_158d0001a1f2ab
-                    name: Guest Room
-              - type: divider
-              - entity: sensor.temperature_158d0001ab7d20
-                type: custom:multiple-entity-row
-                name: Attic
+                name: Guest Room
                 secondary_info: last-changed
                 show_state: false
                 entities:
-                  - entity: sensor.humidity_158d0001ab7d20
-                    name: Humidity
-                  - entity: sensor.pressure_158d0001ab7d20
-                    name: Pressure
-                  - entity: sensor.temperature_158d0001ab7d20
+                  - entity: sensor.guest_room_illuminance
+                    name: Illuminance
+                  - entity: sensor.guest_motion_device_temperature
                     name: Temp
-              - entity: sensor.temperature_158d0001ab3c88
-                type: custom:multiple-entity-row
-                name: Living Room
-                secondary_info: last-changed
-                show_state: false
-                entities:
-                  - entity: sensor.humidity_158d0001ab3c88
-                    name: Humidity
-                  - entity: sensor.pressure_158d0001ab3c88
-                    name: Pressure
-                  - entity: sensor.temperature_158d0001ab3c88
-                    name: Temp
-              - entity: sensor.temperature_158d0001ab3b2b
+                    format: precision0
+              - entity: sensor.study_temperature_2
                 type: custom:multiple-entity-row
                 name: Study
                 secondary_info: last-changed
                 show_state: false
                 entities:
-                  - entity: sensor.humidity_158d0001ab3b2b
+                  - entity: sensor.study_humidity
                     name: Humidity
-                  - entity: sensor.pressure_158d0001ab3b2b
-                    name: Pressure
-                  - entity: sensor.temperature_158d0001ab3b2b
+                  - entity: sensor.study_temperature_2
                     name: Temp
+                    format: precision0
+              - entity: binary_sensor.sunroom_motion_3
+                type: custom:multiple-entity-row
+                name: Sun Room
+                secondary_info: last-changed
+                show_state: false
+                entities:
+                  - entity: sensor.sunroom_humidity
+                    name: Humidity
+                  - entity: sensor.sunroom_temperature
+                    name: Temp
+                    format: precision0
+              - entity: binary_sensor.living_room_motion
+                type: custom:multiple-entity-row
+                name: Living Room
+                secondary_info: last-changed
+                show_state: false
+                entities:
+                  - entity: sensor.vent_humidity_sensor
+                    name: Vent Humidity
+                    format: precision0
+                  - entity: sensor.vent
+                    name: Vent Temp
+                    format: precision0
+                  - entity: sensor.downstairs_humidity
+                    name: Humidity
+                    format: precision0
+                  - entity: sensor.living_room_temperature_homekit
+                    name: Temp
+                    format: precision0
+              - entity: binary_sensor.master_motion
+                type: custom:multiple-entity-row
+                name: Master
+                secondary_info: last-changed
+                show_state: false
+                entities:
+                  - entity: sensor.master_vent_humidity_sensor
+                    name: Vent Humidity
+                    format: precision0
+                  - entity: sensor.master_vent
+                    name: Vent Temp
+                    format: precision0
+                  - entity: sensor.bedroom_humidity
+                    name: Humidity
+                  - entity: sensor.master_temperature
+                    name: Temp
+                    format: precision0
           - type: horizontal-stack
             cards:
               - type: custom:button-card
                 name: Laundry
-                entity: binary_sensor.water_leak_sensor_158d0001d77800
+                entity: binary_sensor.laundry_leak
                 styles:
                   card:
                     - font-size: 12px
@@ -887,7 +972,7 @@ views:
                     icon: mdi:water-off
               - type: custom:button-card
                 name: Kitchen Sink
-                entity: binary_sensor.water_leak_sensor_158d00027b0db6
+                entity: binary_sensor.kitchen_leak
                 styles:
                   card:
                     - font-size: 12px
@@ -899,7 +984,7 @@ views:
                     icon: mdi:water-off
               - type: custom:button-card
                 name: Powder Room
-                entity: binary_sensor.water_leak_sensor_158d00024bfa97
+                entity: binary_sensor.powder_room_leak
                 styles:
                   card:
                     - font-size: 12px
@@ -911,7 +996,7 @@ views:
                     icon: mdi:water-off
               - type: custom:button-card
                 name: Guest Bath
-                entity: binary_sensor.water_leak_sensor_158d0001bb788c
+                entity: binary_sensor.guest_bathroom_leak
                 styles:
                   card:
                     - font-size: 12px
@@ -921,6 +1006,19 @@ views:
                     color: 'red'
                   - value: 'off'
                     icon: mdi:water-off
+              - type: custom:button-card
+                name: Laundry Room
+                entity: binary_sensor.laundry_leak
+                styles:
+                  card:
+                    - font-size: 12px
+                state:
+                  - value: 'on'
+                    icon: mdi:water
+                    color: 'red'
+                  - value: 'off'
+                    icon: mdi:water-off
+
       - type: picture-entity
         entity: camera.meteogram
       # - id: 8d8b4c4a0e494b278ba93ea016ae35cd
@@ -930,212 +1028,44 @@ views:
         aspect_ratio: 90%
         url: https://embed.windy.com/embed2.html?lat=34.072&lon=-84.051&zoom=5&level=surface&overlay=rain&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=true&detailLat=34.072&detailLon=-84.051&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1
 
-  - icon: mdi:chart-line
-    id: grafana
-    title: Grafana
-    cards:
-      - type: vertical-stack
-        cards:
-          - type: custom:simple-thermostat
-            entity: climate.downstairs
-            control:
-              hvac: true
-              _names: false
-            hide:
-              state: true
-            sensors:
-              - entity: sensor.downstairs_humidity
-                name: Humidity
-              - entity: sensor.downstairs_hvac_runtime
-                name: Runtime
-              - entity: sensor.downstairsthermoper
-                name: Operation
-              - entity: switch.downstairs_away
-                name: Away Mode
-              - entity: sensor.downstairs_temp_change
-                name: Efficiency
-              - entity: input_number.downstairs_prev_eff
-                name: Prev Eff
-              - entity: sensor.downstairs_hvac_efficiency
-                name: Avg Eff
-          - type: thermostat
-            entity: climate.downstairs
-          - type: picture-entity
-            entity: camera.grafana_temp_down
-            show_name: false
-            show_state: false
-          - type: picture-entity
-            entity: camera.grafana_mode_down
-            show_name: false
-            show_state: false
-          - type: picture-entity
-            entity: camera.grafana_downstairs_efficiency
-            show_name: false
-            show_state: false
-      - type: vertical-stack
-        cards:
-          - type: custom:simple-thermostat
-            entity: climate.upstairs
-            control:
-              hvac: true
-              _names: false
-            hide:
-              state: true
-            sensors:
-              - entity: sensor.upstairs_humidity
-                name: Humidity
-              - entity: sensor.upstairs_hvac_runtime
-                name: Runtime
-              - entity: sensor.upstairsthermoper
-                name: Operation
-              - entity: switch.upstairs_away
-                name: Away Mode
-              - entity: sensor.upstairs_temp_change
-                name: Efficiency
-              - entity: input_number.upstairs_prev_eff
-                name: Prev Eff
-              - entity: sensor.upstairs_hvac_efficiency
-                name: Avg Eff
-          - type: thermostat
-            entity: climate.upstairs
-          - type: picture-entity
-            entity: camera.grafana_temp_up
-            show_name: false
-            show_state: false
-          - type: picture-entity
-            entity: camera.grafana_mode_up
-            show_name: false
-            show_state: false
-          - type: picture-entity
-            entity: camera.grafana_upstairs_efficiency
-            show_name: false
-            show_state: false
-      - type: vertical-stack
-        cards:
-          - type: custom:simple-thermostat
-            entity: climate.master_homekit
-            control:
-              hvac: true
-              _names: false
-            hide:
-              state: true
-            sensors:
-              - entity: sensor.bedroom_humidity
-                name: Humidity
-              - entity: sensor.master_hvac_runtime
-                name: Runtime
-              - entity: sensor.masterthermoper
-                name: Operation
-              - entity: switch.bedroom_away
-                name: Away Mode
-              - entity: sensor.master_temp_change
-                name: Efficiency
-              - entity: input_number.master_prev_eff
-                name: Prev Eff
-              - entity: sensor.master_hvac_efficiency
-                name: Avg Eff
-              - entity: sensor.master_vent_temp_change
-                name: Vent Temp Change
-              - entity: sensor.master_vent_pressure_change
-                name: Vent Press Change
-          - type: thermostat
-            entity: climate.bedroom
-          - type: picture-entity
-            entity: camera.grafana_temp_master
-            show_name: false
-            show_state: false
-          - type: picture-entity
-            entity: camera.grafana_mode_master
-            show_name: false
-            show_state: false
-          - type: picture-entity
-            entity: camera.grafana_master_efficiency
-            show_name: false
-            show_state: false
-
-      - type: picture-entity
-        entity: camera.grafana_portfolio
-        show_name: false
-        show_state: false
-      - type: picture-entity
-        entity: camera.grafana_networth
-        show_name: false
-        show_state: false
-      - type: picture-entity
-        entity: camera.grafana_usd_inr
-        show_name: false
-        show_state: false
   - icon: mdi:camera
     id: cameras
     title: Cameras
     cards:
       - type: picture-entity
-        entity: camera.driveway_tf
+        entity: camera.driveway_person
         show_name: false
         show_state: false
       - type: picture-entity
-        entity: camera.patio_tf
+        entity: camera.porch_person
         show_name: false
         show_state: false
       - type: picture-entity
-        entity: camera.porch_tf
+        entity: camera.pergola_person
         show_name: false
         show_state: false
       - type: picture-entity
-        entity: camera.backyard_tf
+        entity: camera.sunroom_person
         show_name: false
         show_state: false
-      - type: 'custom:aarlo-glance'
-        entity: camera.aarlo_arlo3
-        name: Kids Room
-        show:
-          - motion
-          - sound
-          - snapshot
-          - battery_level
-          - signal_strength
-          - captured_today
-        top_title: false
-        top_status: false
-        image_click: play
-      - type: 'custom:aarlo-glance'
-        entity: camera.aarlo_arlolivingroom
-        name: Living Room
-        show:
-          - motion
-          - sound
-          - snapshot
-          - battery_level
-          - signal_strength
-          - captured_today
-        top_title: false
-        top_status: false
-        image_click: play
-      - type: 'custom:aarlo-glance'
-        name: FirePlace
-        entity: camera.aarlo_livingroom2
-        show:
-          - motion
-          - sound
-          - snapshot
-          - battery_level
-          - signal_strength
-          - captured_today
-        top_title: false
-        top_status: false
-        image_click: play
-      - type: picture-entity
-        entity: camera.front_door
+
+      # - type: picture-glance
+      #   camera_image: camera.g4_doorbell_pro_high
+      - type: picture-glance
+        title: Front Door
+        entities:
+          - binary_sensor.front_door_doorbell
+          - binary_sensor.g4_doorbell_pro_motion
+          - binary_sensor.front_door_person_detected
+        camera_image: camera.g4_doorbell_pro_high
+      - type: picture-glance
+        camera_image: camera.g4_doorbell_pro_package_camera
+        entities:
+          - binary_sensor.front_door_package_detected
       - type: picture-entity
         entity: camera.worldtime
         show_name: false
         show_state: false
-      - type: picture-entity
-        entity: camera.ars_bloom
-        show_name: false
-        show_state: false
-      - type: picture-entity
-        entity: camera.kitchen
       # - type: picture-entity
       #   entity: camera.garage
       #   show_name: false
@@ -1189,7 +1119,6 @@ views:
           - input_select.hdmiswitcher
           - input_select.hdmiinput
           - input_number.harmonyvolume
-          - sensor.total_tv_time
           - script.tv_off
       - type: custom:auto-entities
         card:
@@ -1309,6 +1238,7 @@ views:
           - script.sonoslinein
           - script.master_colorloop
           - script.master_random
+          - script.master_reset
       - type: media-control
         entity: media_player.livingroomsonos
         artwork: cover
@@ -1340,1008 +1270,108 @@ views:
           - type: horizontal-stack
             cards:
               - type: picture-entity
-                entity: device_tracker.meta_alok
+                entity: person.alok
                 state_image:
                   'home': /local/icons/alok_home.png
                   'not_home': /local/icons/alok_not_home.png
-                  'buckhead': /local/icons/alok_not_home.png
-                  'Buckhead': /local/icons/alok_not_home.png
-                  'downtown': /local/icons/alok_not_home.png
-                  'Downtown': /local/icons/alok_not_home.png
                 show_name: false
                 show_state: false
-                hold_action:
-                  action: call-service
-                  service: python_script.toggle_state
-                  service_data:
-                    entity_id: 'device_tracker.meta_alok'
               - type: picture-entity
-                entity: device_tracker.meta_rashmi
+                entity: person.rashmi
                 state_image:
                   'home': /local/icons/rashmi_home.png
                   'not_home': /local/icons/rashmi_not_home.png
                 show_name: false
                 show_state: false
-                hold_action:
-                  action: call-service
-                  service: python_script.toggle_state
-                  service_data:
-                    entity_id: 'device_tracker.meta_rashmi'
               - type: picture-entity
-                entity: device_tracker.meta_arnav
+                entity: person.arnav
                 state_image:
                   'home': /local/icons/arnav_home.png
                   'not_home': /local/icons/arnav_not_home.png
                 show_name: false
                 show_state: false
-                hold_action:
-                  action: call-service
-                  service: python_script.toggle_state
-                  service_data:
-                    entity_id: 'device_tracker.meta_arnav'
-          - type: horizontal-stack
-            cards:
-              - type: picture-entity
-                entity: device_tracker.rashmiphone_rashmiphone_2
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/rashmi_owntracks_home.png
-                  'not_home': /local/icons/rashmi_owntracks_not_home.png
-              - type: picture-entity
-                entity: device_tracker.rashmiappiphone_2
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/rashmi_ios_home.png
-                  'not_home': /local/icons/rashmi_ios_not_home.png
-              - type: picture-entity
-                entity: device_tracker.rashmiiphone
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/rashmi_wifi_home.png
-                  'not_home': /local/icons/rashmi_wifi_not_home.png
-              - type: picture-entity
-                entity: device_tracker.life360_sonu
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/rashmi_life360_home.png
-                  'not_home': /local/icons/rashmi_life360_not_home.png
-              - type: picture-entity
-                entity: device_tracker.275f08b3_dd14_459f_81b9_6c5b02c9b54e
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/rashmi_geofency_home.png
-                  'not_home': /local/icons/rashmi_geofency_not_home.png
-          - type: horizontal-stack
-            cards:
-              - type: picture-entity
-                entity: device_tracker.alokphone_alokphone_2
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/alok_owntracks_home.png
-                  'not_home': /local/icons/alok_owntracks_not_home.png
-                  'Buckhead': /local/icons/alok_owntracks_not_home.png
-                  'Downtown': /local/icons/alok_owntracks_not_home.png
-              - type: picture-entity
-                entity: device_tracker.alokiphone_3
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/alok_ios_home.png
-                  'not_home': /local/icons/alok_ios_not_home.png
-                  'Buckhead': /local/icons/alok_ios_not_home.png
-                  'Downtown': /local/icons/alok_ios_not_home.png
-              - type: picture-entity
-                entity: device_tracker.alokiphone
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/alok_wifi_home.png
-                  'not_home': /local/icons/alok_wifi_not_home.png
-              - type: picture-entity
-                entity: device_tracker.life360_alok_saboo
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/alok_life360_home.png
-                  'not_home': /local/icons/alok_life360_not_home.png
-                  'Buckhead': /local/icons/alok_life360_not_home.png
-                  'Downtown': /local/icons/alok_life360_not_home.png
-              - type: picture-entity
-                entity: device_tracker.alok_geofency
-                show_name: false
-                show_state: false
-                state_image:
-                  'home': /local/icons/alok_geofency_home.png
-                  'not_home': /local/icons/alok_geofency_not_home.png
-                  'Buckhead': /local/icons/alok_geofency_not_home.png
-                  'buckhead': /local/icons/alok_geofency_not_home.png
-                  'downtown': /local/icons/alok_geofency_not_home.png
-                  'Downtown': /local/icons/alok_geofency_not_home.png
       - type: entities
         title: HASS Details
         show_header_toggle: false
         entities:
-          - sensor.cert_expiry
           - input_select.current_theme
           - input_boolean.devmode
-          - input_select.abodestatus
+          - input_boolean.alarm_automation
           - person.alok
-          - device_tracker.test_alok
-          - device_tracker.alok_composite_temp
           - person.rashmi
-          - device_tracker.test_rashmi
+          - person.arnav
           - switch.shelly_garage
           - input_boolean.sleeping
-          - type: attribute
-            entity: sensor.master_temp_statistics
-            attribute: average_change
+          - entity: sensor.master_temp_change
             name: Master Temp change
           - binary_sensor.master_cooling
-          - sensor.masterthermoper
+          - sensor.master_thermostat
           - type: attribute
             entity: binary_sensor.master_cooling
             attribute: gradient
             name: Master Gradient
-          - entity: sensor.alok_ble_room
-            type: "custom:secondaryinfo-entity-row"
-            secondary_info: '[[ sensor.alok_ble_room.attributes.distance ]]'
-          - entity: sensor.rashmi_ble_room
-            type: "custom:secondaryinfo-entity-row"
-            secondary_info: '[[ sensor.rashmi_ble_room.attributes.distance ]]'
       - type: entities
         title: Network Details
         show_header_toggle: false
-        footer:
-          type: graph
-          entity: sensor.speedtest_download
-          hours_to_show: 24
-          detail: 1
         entities:
+          - input_text.ubuntarr_public_ip
           - binary_sensor.internet_connected
-          - input_button.restart_pihole
-          - switch.pi_hole_syn
-          - switch.pi_hole_kids
-          - sensor.nuc_cpu_load
-          - sensor.nuc_ram_used_percent
-          - sensor.nuc_containers_active
-          - sensor.speedtest_download
-      - type: horizontal-stack
-        cards:
-          - type: custom:button-card
-            entity: switch.firehd_rishaan
-            name: Fire Tab
-            icon: mdi:tablet
-            color: rgb(250, 218, 79)
-            color_type: icon
-            style:
-              - font-size: 12px
-              - text-transform: capitalize
-          - type: custom:button-card
-            entity: switch.googlenesthub
-            name: Nest Hub
-            icon: mdi:tablet-dashboard
-            color: rgb(250, 218, 79)
-            color_type: icon
-            style:
-              - font-size: 12px
-              - text-transform: capitalize
-          - type: custom:button-card
-            entity: switch.lenovolaptop
-            name: Lenovo
-            icon: mdi:laptop
-            color: rgb(250, 218, 79)
-            color_type: icon
-            style:
-              - font-size: 12px
-              - text-transform: capitalize
-          - type: "custom:button-card"
-            entity: switch.rpi_aiy
-            name: RPi AIY
-            icon: mdi:raspberry-pi
-            color: rgb(250, 218, 79)
-            color_type: icon
-            style:
-              - font-size: 12px
-              - text-transform: capitalize
-          - type: custom:button-card
-            entity: switch.toshibaaio
-            name: Toshiba
-            icon: mdi:desktop-mac-dashboard
-            color: rgb(250, 218, 79)
-            color_type: icon
-            style:
-              - font-size: 12px
-              - text-transform: capitalize
-          - type: custom:button-card
-            entity: switch.samsungtv
-            name: Sammy
-            icon: mdi:television-classic
-            color: rgb(250, 218, 79)
-            color_type: icon
-            style:
-              - font-size: 12px
-              - text-transform: capitalize
-  - icon: mdi:test-tube
-    id: test
-    title: Testing
-    cards:
-      - type: custom:pc-card
-      - type: conditional
-        conditions:
-          - entity: sensor.information_technology
-            state_not: "unavailable"
-        card:
-          type: vertical-stack
-          cards:
-            - type: horizontal-stack
-              cards:
-                - type: gauge
-                  name: Dow Futures
-                  unit: '%'
-                  entity: sensor.dow_futures_change_pct
-                  min: -8
-                  max: 8
-                  severity:
-                    red: -8
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Technology
-                  unit: '%'
-                  entity: sensor.information_technology
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Real Estate
-                  unit: '%'
-                  entity: sensor.real_estate
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-            - type: horizontal-stack
-              cards:
-                - type: gauge
-                  name: Finance
-                  unit: '%'
-                  entity: sensor.financials
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Industrial
-                  unit: '%'
-                  entity: sensor.industrials
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Utilities
-                  unit: '%'
-                  entity: sensor.utilities
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-            - type: horizontal-stack
-              cards:
-                - type: gauge
-                  name: Materials
-                  unit: '%'
-                  entity: sensor.materials
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Telecom
-                  unit: '%'
-                  entity: sensor.communication_services
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Energy
-                  unit: '%'
-                  entity: sensor.energy
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-            - type: horizontal-stack
-              cards:
-                - type: gauge
-                  name: Staples
-                  unit: '%'
-                  entity: sensor.consumer_staples
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Discretionary
-                  unit: '%'
-                  entity: sensor.consumer_discretionary
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-                - type: gauge
-                  name: Health
-                  unit: '%'
-                  entity: sensor.health_care
-                  min: -6
-                  max: 6
-                  severity:
-                    red: -6
-                    yellow: -2
-                    green: 0
-      - type: sensor
-        entity: sensor.speedtest_download
-        name: Speedtest
-        graph: line
-      - type: map
-        entities:
-          - zone.home
-          - device_tracker.meta_alok
-          - device_tracker.meta_rashmi
-      - type: vertical-stack
-        cards:
-          - type: horizontal-stack
-            cards:
-              - type: custom:button-card
-                entity: switch.backyardmotion
-                name: Backyard
-                icon: mdi:camera
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.backyard_motion
-                name: Motion
-                icon: mdi:run
-                tap_action:
-                  action: more-info
-                default_color: rgb(255, 255, 255)
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.backyard_line_crossing
-                name: Crossing
-                icon: mdi:format-vertical-align-center
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.backyard_field_detection
-                name: Intrusion
-                icon: mdi:aspect-ratio
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.backyard_face_detection
-                name: Face
-                icon: mdi:face-outline
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-          - type: horizontal-stack
-            cards:
-              - type: custom:button-card
-                entity: switch.patiomotion
-                name: Patio
-                icon: mdi:camera
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.patio_motion
-                name: Motion
-                icon: mdi:run
-                tap_action:
-                  action: more-info
-                default_color: rgb(255, 255, 255)
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.patio_line_crossing
-                name: Crossing
-                icon: mdi:format-vertical-align-center
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.patio_field_detection
-                name: Intrusion
-                icon: mdi:aspect-ratio
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.patio_face_detection
-                name: Face
-                icon: mdi:face-outline
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-          - type: horizontal-stack
-            cards:
-              - type: custom:button-card
-                entity: switch.drivewaymotion
-                name: Driveway
-                icon: mdi:camera
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.driveway_motion
-                name: Motion
-                icon: mdi:run
-                tap_action:
-                  action: more-info
-                default_color: rgb(255, 255, 255)
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.driveway_line_crossing
-                name: Crossing
-                icon: mdi:format-vertical-align-center
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.driveway_field_detection
-                name: Intrusion
-                icon: mdi:aspect-ratio
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.driveway_face_detection
-                name: Face
-                icon: mdi:face-outline
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-          - type: horizontal-stack
-            cards:
-              - type: custom:button-card
-                entity: switch.porchmotion
-                name: Porch
-                icon: mdi:camera
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.porch_motion
-                name: Motion
-                icon: mdi:run
-                tap_action:
-                  action: more-info
-                default_color: rgb(255, 255, 255)
-                color: rgb(250, 218, 79)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.porch_line_crossing
-                name: Crossing
-                icon: mdi:format-vertical-align-center
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.porch_field_detection
-                name: Intrusion
-                icon: mdi:aspect-ratio
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-              - type: custom:button-card
-                entity: binary_sensor.porch_face_detection
-                name: Face
-                icon: mdi:face-outline
-                tap_action:
-                  action: more-info
-                color: rgb(250, 218, 79)
-                default_color: rgb(255, 255, 255)
-                color_type: icon
-                style:
-                  - font-size: 12px
-                  - text-transform: capitalize
-      - type: custom:auto-entities
-        card:
-          type: entities
-          title: Camera Processing
-          show_header_toggle: false
-        filter:
-          include:
-            - entity_id: "script.classify_images"
-            - domain: image_processing
-          exclude:
-            - state: "unknown"
-      - type: picture-elements
-        # title: Main Level
-        image: /local/icons/remote2.png
-        elements:
-          - type: image
-            image: /local/icons/music_right.png
-            title: Right
-            style:
-              top: 79.5%
-              left: 57%
-              width: 8%
-              padding: 0px
-              opacity: 0
-            tap_action:
-              action: call-service
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: DirectionRight
-              device: 31747959
-          - type: image
-            image: /local/icons/music_left.png
-            title: Left
-            tap_action:
-              action: call-service
-            style:
-              top: 79.5%
-              left: 43%
-              width: 8%
-              padding: 0px
-              opacity: 0
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: DirectionLeft
-              device: 31747959
-          - type: image
-            image: /local/icons/music_up.png
-            title: Up
-            tap_action:
-              action: call-service
-            style:
-              top: 72%
-              left: 50%
-              width: 8%
-              padding: 0px
-              opacity: 0
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: DirectionUp
-              device: 31747959
-          - type: image
-            image: /local/icons/music_down.png
-            title: Down
-            tap_action:
-              action: call-service
-            style:
-              top: 87%
-              left: 50%
-              width: 8%
-              padding: 0px
-              opacity: 0
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: DirectionDown
-              device: 31747959
-          - type: icon
-            icon: mdi:minus
-            title: Channel Down
-            tap_action:
-              action: call-service
-            style:
-              top: 89%
-              left: 36.5%
-              width: 8%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: ChannelDown
-              device: 56988979
-          - type: icon
-            icon: mdi:plus
-            title: Channel Up
-            tap_action:
-              action: call-service
-            style:
-              top: 70.5%
-              left: 36.5%
-              width: 8%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: ChannelUp
-              device: 56988979
-          - type: icon
-            icon: mdi:volume-plus
-            title: Volume Up
-            tap_action:
-              action: call-service
-            style:
-              top: 70.6%
-              left: 67%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: VolumeUp
-              device: 31747960
-          - type: icon
-            icon: mdi:volume-minus
-            title: Volume Down
-            tap_action:
-              action: call-service
-            style:
-              top: 88.8%
-              left: 67%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: VolumeDown
-              device: 31747960
-          - type: icon
-            icon: mdi:circle
-            title: Select
-            tap_action:
-              action: call-service
-            style:
-              top: 79.6%
-              left: 49.6%
-              width: 7.5%
-              padding: 0px
-              opacity: 0
-              color: rgb(54,64,74)
-              --iron-icon-height: 40px
-              --iron-icon-width: 40px
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Select
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-1-box-outline
-            title: Number 1
-            tap_action:
-              action: call-service
-            style:
-              top: 27%
-              left: 36.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number1
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-2-box-outline
-            title: Number 2
-            tap_action:
-              action: call-service
-            style:
-              top: 27%
-              left: 51.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number2
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-3-box-outline
-            title: Number 3
-            tap_action:
-              action: call-service
-            style:
-              top: 27%
-              left: 66%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number3
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-4-box-outline
-            title: Number 4
-            tap_action:
-              action: call-service
-            style:
-              top: 37%
-              left: 36.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number4
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-5-box-outline
-            title: Number 5
-            tap_action:
-              action: call-service
-            style:
-              top: 37%
-              left: 51.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number5
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-6-box-outline
-            title: Number 6
-            tap_action:
-              action: call-service
-            style:
-              top: 37%
-              left: 66%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number6
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-7-box-outline
-            title: Number 7
-            tap_action:
-              action: call-service
-            style:
-              top: 47%
-              left: 36.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number7
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-8-box-outline
-            title: Number 8
-            tap_action:
-              action: call-service
-            style:
-              top: 47%
-              left: 51.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number8
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-9-box-outline
-            title: Number 9
-            tap_action:
-              action: call-service
-            style:
-              top: 47%
-              left: 66%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number9
-              device: 31747959
-          - type: icon
-            icon: mdi:numeric-0-box-outline
-            title: Number 0
-            tap_action:
-              action: call-service
-            style:
-              top: 57%
-              left: 51.5%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              command: Number0
-              device: 31747959
-          - type: icon
-            icon: mdi:kodi
-            title: Kodi
-            tap_action:
-              action: call-service
-            style:
-              top: 12%
-              left: 36.7%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              activity: 18032761
-          - type: icon
-            icon: mdi:power
-            title: Kodi
-            tap_action:
-              action: call-service
-            style:
-              top: 12%
-              left: 66%
-              width: 7.5%
-              padding: 0px
-              color: rgb(54,64,74)
-            service: remote.send_command
-            service_data:
-              entity_id: remote.livingroom
-              activity: PowerOff
-      # - id: test
-      #   type: entity-button
-      #   entity: light.master_lights
-      #   icon: mdi:fridge
-      #   name: Kitchen
-      #   tap_action:
-      #     action: call-service
-      #     service: light.toggle
-      #     service_data:
-      #       entity_id: light.master_lights
-      - type: conditional
-        conditions:
-          - entity: input_boolean.devmode
-            state: "on"
-        card:
-          type: custom:auto-entities
-          card:
-            type: entities
-            title: All Automations
-          filter:
-            include:
-              - domain: automation
-      - type: conditional
-        conditions:
-          - entity: input_boolean.devmode
-            state: "on"
-        card:
-          type: custom:unused-card
-      - type: 'custom:harmony-card'
-        entity: remote.livingroom
-        volume_entity: media_player.family_room_2
-        activities:
-          - name: SATV
-            device: Shield
-          - name: Watch Apple TV
-            device: AppleTV
+
+      # - type: horizontal-stack
+      #   cards:
+      #     - type: custom:button-card
+      #       entity: switch.firehd_rishaan
+      #       name: Fire Tab
+      #       icon: mdi:tablet
+      #       color: rgb(250, 218, 79)
+      #       color_type: icon
+      #       style:
+      #         - font-size: 12px
+      #         - text-transform: capitalize
+      #     - type: custom:button-card
+      #       entity: switch.googlenesthub
+      #       name: Nest Hub
+      #       icon: mdi:tablet-dashboard
+      #       color: rgb(250, 218, 79)
+      #       color_type: icon
+      #       style:
+      #         - font-size: 12px
+      #         - text-transform: capitalize
+      #     - type: custom:button-card
+      #       entity: switch.lenovolaptop
+      #       name: Lenovo
+      #       icon: mdi:laptop
+      #       color: rgb(250, 218, 79)
+      #       color_type: icon
+      #       style:
+      #         - font-size: 12px
+      #         - text-transform: capitalize
+      #     - type: "custom:button-card"
+      #       entity: switch.rpi_aiy
+      #       name: RPi AIY
+      #       icon: mdi:raspberry-pi
+      #       color: rgb(250, 218, 79)
+      #       color_type: icon
+      #       style:
+      #         - font-size: 12px
+      #         - text-transform: capitalize
+      #     - type: custom:button-card
+      #       entity: switch.toshibaaio
+      #       name: Toshiba
+      #       icon: mdi:desktop-mac-dashboard
+      #       color: rgb(250, 218, 79)
+      #       color_type: icon
+      #       style:
+      #         - font-size: 12px
+      #         - text-transform: capitalize
+      #     - type: custom:button-card
+      #       entity: switch.samsungtv
+      #       name: Sammy
+      #       icon: mdi:television-classic
+      #       color: rgb(250, 218, 79)
+      #       color_type: icon
+      #       style:
+      #         - font-size: 12px
   - icon: mdi:cctv
     id: cameras_panel
     title: Cameras
@@ -2352,44 +1382,27 @@ views:
           - type: vertical-stack
             cards:
               - type: picture-entity
-                entity: camera.driveway
+                entity: camera.driveway_2
                 camera_view: live
                 show_name: false
                 show_state: false
               - type: picture-entity
-                entity: camera.patio
+                entity: camera.sunroom
                 show_name: false
                 show_state: false
                 camera_view: live
           - type: vertical-stack
             cards:
               - type: picture-entity
-                entity: camera.porch
+                entity: camera.porch_2
                 show_name: false
                 show_state: false
                 camera_view: live
               - type: picture-entity
-                entity: camera.backyard
+                entity: camera.pergola_fluent
                 show_name: false
                 show_state: false
                 camera_view: live
-  - icon: mdi:bug
-    id: grafana
-    title: Corona - World Data
-    panel: true
-    cards:
-      - type: iframe
-        aspect_ratio: 90%
-        url: https://ourworldindata.org/grapher/covid-confirmed-cases-since-100th-case?country=IND+USA+RUS+BRA
-
-  - icon: mdi:bug
-    id: grafana
-    title: Corona - JHU
-    panel: true
-    cards:
-      - type: iframe
-        aspect_ratio: 90%
-        url: https://www.arcgis.com/apps/opsdashboard/index.html#/bda7594740fd40299423467b48e9ecf6
   - icon: mdi:home-floor-1
     id: room_cards
     title: Rooms
@@ -2399,7 +1412,7 @@ views:
         heading: "\U0001F6CC Master"
         row_size: 3
         entities:
-          - entity: binary_sensor.motion_sensor_158d00016c53bf
+          - entity: binary_sensor.master_motion
             map_state:
               'on':
                 value: 'mdi:motion-sensor'
@@ -2642,16 +1655,51 @@ views:
       - type: history-graph
         title: 'Master Bathroom Vent'
         entities:
-          - entity: sensor.temperature_158d0001a35ba5
+          - entity: sensor.master_vent
             name: Temperature
-          - entity: sensor.humidity_158d0001a35ba5
+          - entity: sensor.master_vent_humidity_sensor
             name: Humidity
       - type: history-graph
         title: 'Living Room Vent'
         entities:
-          - entity: sensor.temperature_158d0001ab3b2b
+          - entity: sensor.vent
             name: Temperature
-          - entity: sensor.humidity_158d0001ab3b2b
+          - entity: sensor.vent_humidity_sensor
             name: Humidity
-          - entity: sensor.pressure_158d0001ab3b2b
-            name: Pressure
+
+      - type: custom:history-explorer-card
+        combineSameUnits: true
+        showUnavailable: false
+        defaultTimeRange: 6h
+        header: 'Ecobee Downstairs'
+        stateColors:
+          sensor.heating: red
+          sensor.cooling: blue
+          sensor.idle: grey
+        graphs:
+          - type: line
+            entities:
+              - entity: weather.home
+                color: orangered
+                name: Outside Temperature
+                attribute: temperature
+              - entity: sensor.vent
+                color: '#3e95cd'
+                fill: rgba(151,187,205,0.15)
+                name: Living Room Vent
+          - type: timeline
+            labelsVisible: false
+            entities:
+              - entity: sensor.downstairs_thermostat
+                name: ''
+      # - type: custom:webrtc-camera
+      #   url: rtmp://192.168.2.76/live/driveway
+      - type: area
+        area: sunroom
+        show_camera: true
+      - type: area
+        area: driveway
+        show_camera: true
+      - type: area
+        area: porch
+        show_camera: true

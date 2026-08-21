@@ -7,7 +7,17 @@
     - switch.bedroom_away
     - switch.upstairs_away
 
+  deck_wall_lights:
+    name: Deck Wall Lights
+    icon: mdi:wall-sconce
+    entities:
+      - light.deck_left
+      - light.deck_right
+
   Household:
-    - device_tracker.meta_rashmi
-    - device_tracker.meta_alok
-    - device_tracker.meta_arnav
+    - person.rashmi
+    - person.alok
+    - person.arnav
+  parents:
+    - person.rashmi
+    - person.alok

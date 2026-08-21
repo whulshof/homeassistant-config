@@ -4,11 +4,7 @@
         {%- if SensorType.lower() == "temperature" -%}
           Temperature in the living room is {{ states('sensor.downstairs_temperature') }} degrees and upstairs temperature is {{ states('sensor.upstairs_temperature') }}.
         {%- elif SensorType.lower() == "humidity" -%}
-          Humidity in the living room is {{ states.sensor.downstairs_humidity.state }} degrees and upstairs humidity is {{ states.sensor.upstairs_humidity.state }}.
-        {%- elif SensorType.lower() == "traffic" or SensorType.lower() == "commute" -%}
-          The fastest route to office takes about {{ states("sensor.morning_commute") }} minutes.
-        {%- elif SensorType.lower() in ["evening traffic", "evening commute", "traffic to home"] -%}
-          The fastest route to home takes about {{ states("sensor.alok_to_home") }} minutes.
+          Humidity in the living room is {{ states.sensor.downstairs_humidity.state }} degrees and upstairs humidity is {{ states('sensor.upstairs_humidity') }}.
         {%- endif -%}
     card:
       type: simple
@@ -19,9 +15,9 @@
     speech:
       text: >
         {%- if User.lower() == "alok" -%}
-          Alok is at {{ states.device_tracker.meta_alok.state.replace('_', ' ') }}.
+          Alok is at {{ states.person.alok.state.replace('_', ' ') }}.
         {%- elif User.lower() == "rashmi" -%}
-          Rashmi is at {{ states.device_tracker.meta_rashmi.state.replace('_', ' ') }}.
+          Rashmi is at {{ states.person.rashmi.state.replace('_', ' ') }}.
         {%- else -%}
           I am sorry, I do not know where {{ User }} is.
         {%- endif -%}
@@ -33,11 +29,11 @@
   WhereAreWeIntent:
     speech:
       text: >
-        {%- if is_state('device_tracker.meta_alok', 'home') and
-               is_state('device_tracker.meta_rashmi', 'home') -%}
+        {%- if is_state('person.alok', 'home') and
+               is_state('person.rashmi', 'home') -%}
           You are both home, you silly
         {%- else -%}
-          Rashmi is at {{ states.device_tracker.meta_rashmi.state.replace('_', ' ') }} and Alok is at {{ states.device_tracker.meta_alok.state.replace('_', ' ') }}.
+          Rashmi is at {{ states.person.rashmi.state.replace('_', ' ') }} and Alok is at {{ states.person.alok.state.replace('_', ' ') }}.
         {% endif %}
     card:
       type: simple
@@ -125,13 +121,13 @@
   GarageDoorIntent:
     speech:
       text: >
-        {%- if OpenClose.lower() == "open" and is_state("binary_sensor.garage_door", "off") -%}
+        {%- if OpenClose.lower() == "open" and is_state("binary_sensor.garagedoor_2", "off") -%}
           OK, opening the garage door.
-        {%- elif OpenClose.lower() == "open" and is_state("binary_sensor.garage_door", "on") -%}
+        {%- elif OpenClose.lower() == "open" and is_state("binary_sensor.garagedoor_2", "on") -%}
           The garage door is already open.
-        {%- elif OpenClose.lower() == "close" and is_state("binary_sensor.garage_door", "on") -%}
+        {%- elif OpenClose.lower() == "close" and is_state("binary_sensor.garagedoor_2", "on") -%}
           OK, closing the garage door.
-        {%- elif OpenClose.lower() == "close" and is_state("binary_sensor.garage_door", "off") -%}
+        {%- elif OpenClose.lower() == "close" and is_state("binary_sensor.garagedoor_2", "off") -%}
           The garage door is already closed.
         {%- endif -%}
     card:
@@ -140,9 +136,9 @@
       content: Ask Home Assistant to {{ OpenClose }} garage door.
     action:
       - service_template: >
-          {%- if OpenClose.lower() == "open" and is_state("binary_sensor.garage_door", "off") -%}
+          {%- if OpenClose.lower() == "open" and is_state("binary_sensor.garagedoor_2", "off") -%}
             switch.turn_on
-          {%- elif OpenClose.lower() == "close" and is_state("binary_sensor.garage_door", "on") -%}
+          {%- elif OpenClose.lower() == "close" and is_state("binary_sensor.garagedoor_2", "on") -%}
             switch.turn_on
           {%- endif -%}
         data_template:

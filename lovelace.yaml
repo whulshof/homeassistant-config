@@ -1,4 +1,11 @@
-  mode: yaml
+  resource_mode: yaml
+  dashboards:
+    lovelace:
+      mode: yaml
+      filename: ui-lovelace.yaml
+      title: ARS Home
+      icon: mdi:view-dashboard
+      show_in_sidebar: true
   resources:
     - url: /hacsfiles/weather-card/weather-card.js
       type: module
@@ -15,7 +22,7 @@
     - url: https://unpkg.com/moment@2.22.2/moment.js
       type: js
     - url: /hacsfiles/lovelace-slider-entity-row/slider-entity-row.js
-      type: js
+      type: module
     - url: /hacsfiles/mini-media-player/mini-media-player-bundle.js
       type: module
     - url: /hacsfiles/mini-graph-card/mini-graph-card-bundle.js
@@ -40,8 +47,6 @@
       type: module
     - url: /hacsfiles/simple-thermostat/simple-thermostat.js
       type: module
-    - url: /hacsfiles/lovelace-hass-aarlo/hass-aarlo.js
-      type: module
     - url: /hacsfiles/list-card/list-card.js
       type: js
     - url: /hacsfiles/unused-card/unused-card.js
@@ -61,4 +66,11 @@
     - url: /hacsfiles/bar-card/bar-card.js
       type: module
     - url: /hacsfiles/uptime-card/uptime-card.js
+      type: module
+    - url: /hacsfiles/apexcharts-card/apexcharts-card.js
+      type: module
+    - url: /hacsfiles/history-explorer-card/history-explorer-card.js
+      type: module
+
+    - url: /hacsfiles/lovelace-mushroom/mushroom.js
       type: module

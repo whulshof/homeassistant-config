@@ -1,0 +1,1442 @@
+###############################################################
+## Presence
+################################################################
+
+- id: person_logging
+  alias: 'Log person changes'
+  trigger:
+    - platform: state
+      entity_id:
+        - person.alok
+        - person.rashmi
+        - person.arnav
+  condition:
+    - condition: template
+      value_template: '{{ trigger.from_state.state != trigger.to_state.state }}'
+  action:
+    - service: logbook.log
+      data:
+        name: "Person: "
+        message: "{{trigger.to_state.name}} changed from {{trigger.from_state.state}} to {{trigger.to_state.state}} by {{ trigger.to_state.attributes.source }}"
+
+- id: update_meta_tracker
+  alias: "Update Device Meta Tracker"
+  mode: queued
+  trigger:
+    # Delayed action for router-based and Owntracks trackers that are not 100% reliable
+    - platform: state
+      entity_id:
+        - device_tracker.alokiphone
+        - device_tracker.rashmiiphone
+        - device_tracker.arnavs_iphone_17_pm
+        - device_tracker.arnavphone
+      to: 'not_home'
+      for: '00:07:00'
+    - platform: state
+      entity_id:
+        - device_tracker.alokphone_alokphone_2
+        - device_tracker.rashmiphone_rashmiphone_2
+        - device_tracker.arnavphone_arnavphone
+      to: 'home'
+      for: '00:00:30'
+    - platform: state
+      entity_id:
+        - device_tracker.alokphone2
+        - device_tracker.275f08b3_dd14_459f_81b9_6c5b02c9b54e
+        - device_tracker.rashmiappiphone_2
+        - device_tracker.alok_geofency
+        - device_tracker.arnavs_iphone_17_pm
+#        - device_tracker.7dab02d9_7205_4897_95d8_3d8921ed7ccf
+        - device_tracker.bb1c8fd7_590d_4544_a362_07eba9dae90b
+    - platform: state
+      entity_id:
+        - device_tracker.alokiphone
+        - device_tracker.elantrase_2
+        - device_tracker.rashmiiphone
+      to: 'home'
+  action:
+    - service: script.updatetracker
+      data:
+        entityid: '{{trigger.entity_id}}'
+        fromstate: '{{trigger.from_state.state}}'
+        tostate: '{{trigger.to_state.state}}'
+    # - service: logbook.log
+    #   data:
+    #     name: "Update Tracker: "
+    #     message: "{{trigger.entity_id}} changed from {{trigger.from_state.state}} to {{trigger.to_state.state}}."
+
+- id: update_alok_test_tracker
+  alias: "Update Alok Test Tracker"
+  mode: queued
+  trigger:
+    - platform: state
+      entity_id:
+        - device_tracker.alokphone_alokphone_2
+      to: 'not_home'
+      for: '00:07:00'
+    - platform: state
+      entity_id:
+        - device_tracker.alokphone_alokphone_2
+      to: 'home'
+      for: '00:00:30'
+    - platform: state
+      entity_id:
+        - device_tracker.alokphone2
+        - device_tracker.alok_geofency
+  action:
+    - service: device_tracker.see
+      data:
+        dev_id: test_alok
+        location_name: '{{trigger.to_state.state|lower }}'
+        gps: [ '{{ trigger.to_state.attributes.latitude }}' , '{{trigger.to_state.attributes.longitude }}' ]
+        gps_accuracy: >-
+          {%- if trigger.to_state.attributes.gps_accuracy is defined -%}
+            {{ trigger.to_state.attributes.gps_accuracy }}
+          {%- else -%}
+            NA
+          {%- endif -%}
+        attributes:
+          update_source: '{{trigger.entity_id}}'
+          source_type: '{{ trigger.to_state.attributes.source_type }}'
+          velocity: >-
+            {%- if trigger.to_state.attributes.velocity is defined -%}
+              {{ trigger.to_state.attributes.velocity }}
+            {%- elif trigger.to_state.attributes.speed is defined -%}
+              {{ trigger.to_state.attributes.speed }}
+            {%- else -%}
+              NA
+            {%- endif -%}
+          battery: >-
+            {%- if trigger.to_state.attributes.battery is defined -%}
+              {{ trigger.to_state.attributes.battery }}
+            {%- elif trigger.to_state.attributes.battery_level is defined -%}
+              {{ trigger.to_state.attributes.battery_level }}
+            {%- else -%}
+              NA
+            {%- endif -%}
+- id: update_alok_test_tracker_router
+  alias: "Update Alok Test Tracker Router"
+  mode: queued
+  trigger:
+    # Delayed action for router-based and Owntracks trackers that are not 100% reliable
+    - platform: state
+      entity_id:
+        - device_tracker.alokiphone
+      to: 'not_home'
+      for: '00:07:00'
+    - platform: state
+      entity_id:
+        - device_tracker.alokiphone
+        - device_tracker.elantrase_2
+      to: 'home'
+  action:
+    - service: device_tracker.see
+      data:
+        dev_id: test_alok
+        location_name: '{{trigger.to_state.state|lower }}'
+        attributes:
+          update_source: '{{trigger.entity_id}}'
+          source_type: '{{ trigger.to_state.attributes.source_type }}'
+
+- id: update_rashmi_test_tracker
+  alias: "Update Rashmi Test Tracker"
+  mode: queued
+  trigger:
+    # Delayed action for router-based and Owntracks trackers that are not 100% reliable
+    - platform: state
+      entity_id:
+        - device_tracker.rashmiphone_rashmiphone_2
+      to: 'not_home'
+      for: '00:07:00'
+    - platform: state
+      entity_id:
+        - device_tracker.rashmiphone_rashmiphone_2
+      to: 'home'
+      for: '00:00:30'
+    - platform: state
+      entity_id:
+        - device_tracker.275f08b3_dd14_459f_81b9_6c5b02c9b54e
+        - device_tracker.rashmiappiphone_2
+  action:
+    - service: device_tracker.see
+      data:
+        dev_id: test_rashmi
+        location_name: '{{trigger.to_state.state|lower }}'
+        gps: [ '{{ trigger.to_state.attributes.latitude }}' , '{{trigger.to_state.attributes.longitude }}' ]
+        gps_accuracy: >-
+          {%- if trigger.to_state.attributes.gps_accuracy is defined -%}
+            {{ trigger.to_state.attributes.gps_accuracy }}
+          {%- else -%}
+            NA
+          {%- endif -%}
+        attributes:
+          update_source: '{{trigger.entity_id}}'
+          source_type: '{{ trigger.to_state.attributes.source_type }}'
+          velocity: >-
+            {%- if trigger.to_state.attributes.velocity is defined -%}
+              {{ trigger.to_state.attributes.velocity }}
+            {%- elif trigger.to_state.attributes.speed is defined -%}
+              {{ trigger.to_state.attributes.speed }}
+            {%- else -%}
+              NA
+            {%- endif -%}
+          battery: >-
+            {%- if trigger.to_state.attributes.battery is defined -%}
+              {{ trigger.to_state.attributes.battery }}
+            {%- elif trigger.to_state.attributes.battery_level is defined -%}
+              {{ trigger.to_state.attributes.battery_level }}
+            {%- else -%}
+              NA
+            {%- endif -%}
+          address: >-
+            {%- if trigger.to_state.attributes.address is defined -%}
+              {{ trigger.to_state.attributes.address }}
+            {%- else -%}
+              NA
+            {%- endif -%}
+
+- id: update_rashmi_test_tracker_router
+  alias: "Update Rashmi Test Tracker Router"
+  mode: queued
+  trigger:
+    # Delayed action for router-based and Owntracks trackers that are not 100% reliable
+    - platform: state
+      entity_id:
+        - device_tracker.rashmiiphone
+      to: 'not_home'
+      for: '00:07:00'
+    - platform: state
+      entity_id:
+        - device_tracker.rashmiiphone
+      to: 'home'
+  action:
+    - service: device_tracker.see
+      data:
+        dev_id: test_rashmi
+        location_name: '{{trigger.to_state.state|lower }}'
+        attributes:
+          update_source: '{{trigger.entity_id}}'
+          source_type: '{{ trigger.to_state.attributes.source_type }}'
+
+    # - service: logbook.log
+    #   data:
+    #     name: "Meta Tracker: "
+    #     message: "{{trigger.entity_id}} changed from {{trigger.from_state.state}} to {{trigger.to_state.state}}"
+    # - service: script.notify_me
+#################################################################
+## Security System
+#################################################################
+
+- id: abode_ios_notifications
+  alias: Abode Actionable Notification
+  trigger:
+    - platform: event
+      event_type: abode_alarm
+  action:
+    - service: notify.mobile_app_alokphone2
+      data:
+        message: 'Abode alarm triggered!'
+        data:
+          push:
+            badge: 0
+            category: "abode_alarm"
+
+- id: disarm_abode_from_away
+  alias: 'Disarm Abode from Away'
+  condition:
+    - condition: state
+      entity_id: input_select.abodestatus
+      state: 'armed_away'
+    - condition: state
+      entity_id: input_boolean.abodeupdate
+      state: 'on'
+    - condition: template
+      value_template: >
+        {%- if states.automation.arm_abode.attributes.last_triggered -%}
+          {{ (as_timestamp(now()) - as_timestamp(states.automation.arm_abode.attributes.last_triggered)) > 240 }}
+        {%- else -%}
+          true
+        {%- endif -%}
+  trigger:
+    - platform: state
+      entity_id: group.household
+      from: 'not_home'
+      to: 'home'
+    - platform: event
+      event_type: ios.notification_action_fired
+      event_data:
+        actionName: DISARM_ABODE
+  action:
+     service: homeassistant.turn_on
+     entity_id: script.abodestandby
+
+- id: disarm_abode_at_night
+  alias: 'Disarm Abode at night'
+  condition:
+    - condition: state
+      entity_id: input_select.abodestatus
+      state: 'armed_home'
+    - condition: state
+      entity_id: input_boolean.abodeupdate
+      state: 'on'
+  trigger:
+   - platform: state
+     entity_id:
+       - device_tracker.meta_rashmi
+       - device_tracker.meta_alok
+     from: 'not_home'
+     to: 'home'
+  action:
+    service: homeassistant.turn_on
+    entity_id: script.abodestandby
+
+- id: abode_home_from_standby
+  alias: 'Abode Home from Standby'
+  condition:
+    condition: and
+    conditions:
+     - condition: state
+       entity_id: input_select.abodestatus
+       state: 'disarmed'
+     - condition: time
+       after: '22:15:00'
+       before: '05:00:00'
+     - condition: state
+       entity_id: input_boolean.abodeupdate
+       state: 'on'
+     - condition: template
+       value_template: >
+         {%- if states.input_select.abodestatus.last_changed -%}
+           {{ (as_timestamp(now()) - as_timestamp(states.input_select.abodestatus.last_changed)) > 300 }}
+         {%- else -%}
+           true
+         {%- endif -%}
+  trigger:
+    - platform: time_pattern
+      minutes: '/10'
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: script.abodehome
+
+- id: abode_standby
+  alias: 'Abode Standby'
+  condition:
+    condition: and
+    conditions:
+      - condition: state
+        entity_id: group.household
+        state: 'home'
+      - condition: time
+        after: '05:00:00'
+        before: '21:45:00'
+      - condition: state
+        entity_id: input_boolean.abodeupdate
+        state: 'on'
+      - condition: template
+        value_template: >
+          {%- if states.input_select.abodestatus.last_changed -%}
+            {{ (as_timestamp(now()) - as_timestamp(states.input_select.abodestatus.last_changed)) > 300 }}
+          {%- else -%}
+            true
+          {%- endif -%}
+      - condition: or
+        conditions:
+          - condition: state
+            entity_id: input_select.abodestatus
+            state: 'armed_home'
+          - condition: state
+            entity_id: input_select.abodestatus
+            state: 'armed_away'
+  trigger:
+    - platform: time_pattern
+      minutes: '/10'
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: script.abodestandby
+
+- id: abode_standby_2
+  alias: 'Abode Standby_test'
+  condition:
+    - condition: state
+      entity_id: group.household
+      state: 'home'
+    - condition: state
+      entity_id: input_boolean.abodeupdate
+      state: 'on'
+    - condition: or
+      conditions:
+        - condition: state
+          entity_id: input_select.abodestatus
+          state: 'armed_home'
+        - condition: state
+          entity_id: input_select.abodestatus
+          state: 'armed_away'
+  trigger:
+    - platform: time
+      at: "05:30:00"
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: script.abodestandby
+
+- id: abode_arm
+  alias: 'Arm Abode'
+  condition:
+    - condition: state
+      entity_id: input_boolean.abodeupdate
+      state: 'on'
+    - condition: template
+      value_template: >
+        {%- if states.automation.disarm_abode_from_away.attributes.last_triggered -%}
+          {{ (as_timestamp(now()) - as_timestamp(states.automation.disarm_abode_from_away.attributes.last_triggered)) > 240 }}
+        {%- else -%}
+          true
+        {%- endif -%}
+    - condition: template
+      value_template: "{{ states('input_select.abodestatus') != 'armed_away' }}"
+  trigger:
+    - platform: state
+      entity_id: group.household
+      from: 'home'
+      to: 'not_home'
+    - platform: state
+      entity_id: group.household
+      from: 'home'
+      to: 'not_home'
+      for: '00:10:00'
+  action:
+     service: homeassistant.turn_on
+     entity_id: script.abodeaway
+
+- id: abode_home_at_night
+  alias: 'Abode Home at night'
+  condition:
+    condition: and
+    conditions:
+     - condition: state
+       entity_id: input_boolean.abodeupdate
+       state: 'on'
+     - condition: state
+       entity_id: group.household
+       state: 'home'
+  trigger:
+    platform: time
+    at: '22:00:00'
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: script.abodehome
+
+- id: abode_disarm_morning
+  alias: 'Disarm Abode in the morning'
+  condition:
+    condition: and
+    conditions:
+     - condition: state
+       entity_id: group.household
+       state: 'home'
+     - condition: state
+       entity_id: input_boolean.abodeupdate
+       state: 'on'
+  trigger:
+    - platform: time
+      at: '05:20:00'
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: script.abodestandby
+    - service: automation.turn_on
+      target:
+        entity_id: automation.turn_off_master_lights
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.sleeping
+    - service: shell_command.delete_unifi
+
+- id: disable_thermostat_away_mode
+  alias: 'Disable thermostat away'
+  condition:
+    - condition: template
+      value_template: >
+        {{states('input_select.abodestatus') == 'disarmed' and states('group.thermostats') == 'on'}}
+  trigger:
+    - platform: time_pattern
+      minutes: '/5'
+  action:
+    - service: homeassistant.turn_off
+      target:
+        entity_id: >
+      data:
+          {%- if states('switch.downstairs_away') == 'on' -%}
+            switch.downstairs_away
+          {%- elif states('switch.upstairs_away') == 'on' -%}
+            switch.upstairs_away
+          {%- elif states('switch.bedroom_away') == 'on' -%}
+            switch.bedroom_away
+          {%- endif -%}
+
+- id: enable_thermostat_away_mode
+  alias: 'Enable thermostat away'
+  condition:
+    - condition: template
+      value_template: >
+        {%- if state_attr("automation.enable_thermostat_away", "last_triggered") -%}
+          {{ (as_timestamp(now()) - as_timestamp(state_attr("automation.enable_thermostat_away", "last_triggered"))) > 900 }}
+        {%- else -%}
+          true
+        {%- endif -%}
+    - condition: or
+      conditions:
+        - condition: template
+          value_template: >
+            {{states('input_select.abodestatus') == 'armed_away' and states('switch.downstairs_away') == 'off'}}
+        - condition: template
+          value_template: >
+            {{states('input_select.abodestatus') == 'armed_away' and states('switch.upstairs_away') == 'off'}}
+        - condition: template
+          value_template: >
+            {{states('input_select.abodestatus') == 'armed_away' and states('switch.bedroom_away') == 'off'}}
+  trigger:
+    - platform: time_pattern
+      minutes: '/5'
+    - platform: event
+      event_type: resume_thermostat_schedule
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: >
+      data:
+          {%- if states('switch.downstairs_away') == 'off' -%}
+            switch.downstairs_away
+          {%- elif states('switch.upstairs_away') == 'off' -%}
+            switch.upstairs_away
+          {%- elif states('switch.bedroom_away') == 'off' -%}
+            switch.bedroom_away
+          {%- endif -%}
+
+# - id: opencv_image_processing_notification
+#   alias: 'OpenCV image processing'
+#   initial_state: 'on'
+#   trigger:
+#     - platform: state
+#       entity_id:
+#         - image_processing.opencv_porch
+#         - image_processing.opencv_patio
+#         - image_processing.opencv_driveway
+#         - image_processing.opencv_backyard
+#   condition:
+#     - condition: template
+#       value_template: '{{ trigger.to_state.state |int > 0 }}'
+#   action:
+#     - service: logbook.log
+#       data:
+#         name: "OpenCV: "
+#         message: >-
+#           {% for object in state_attr(trigger.entity_id,'matches').keys() -%}{%- if loop.first %}{% elif loop.last %}, {% else %}, {% endif -%}{{ object|title }}{%- endfor %} detected in {{ trigger.to_state.attributes.camera.split('.')[1] }}.
+
+- id: 'micube_scenes_reset'
+  alias: MiCube scene reset
+  description: ''
+  condition:
+    - condition: state
+      entity_id: light.master_lights
+      state: 'on'
+  use_blueprint:
+    path: Mikkelmoeller/aqara-magic-cube-zha-51-actions.yaml
+    input:
+      remote: 71101203d390d0827bcfe7875186373a
+      knock_any_side: true
+      cube_knock_any:
+      - service: script.set_hue_scene
+        data:
+          group: "Master"
+          scene: "Bright"
+
+- id: 'micube_master_scenes'
+  alias: "MiCube Master scene"
+  description: ''
+  condition:
+    - condition: state
+      entity_id: light.master_lights
+      state: 'on'
+  use_blueprint:
+    path: Mikkelmoeller/aqara-magic-cube-zha-51-actions.yaml
+    input:
+      remote: 71101203d390d0827bcfe7875186373a
+      cube_knock_any: []
+      cube_flip_90:
+      - service: script.set_hue_scene
+        data:
+          group: "Master"
+          scene: >
+            {{ ['Arctic aurora', 'Galaxy', 'Starlight', 'Nightlight', 'Savanna sunset', 'Spring blossom', 'Tropical twilight'] | random  }}
+      - service: automation.turn_off
+        target:
+          entity_id: automation.turn_off_master_lights
+      flip_90: true
+
+# - id: micube_master_scenes
+#   alias: "MiCube Master scene"
+#   initial_state: on
+#   condition:
+#     - condition: state
+#       entity_id: light.master_lights
+#       state: 'on'
+#   trigger:
+#     - platform: event
+#       event_type: xiaomi_aqara.cube_action
+#       event_data:
+#         entity_id: binary_sensor.cube_158d0001035aa7
+#         action_type: flip90
+#   action:
+#     - service: script.set_hue_scene
+#       data:
+#         group: "Master"
+#         scene: >
+#           {{ ['Arctic aurora', 'Galaxy', 'Starlight', 'Nightlight', 'Savanna sunset', 'Spring blossom', 'Tropical twilight'] | random  }}
+#     - service: automation.turn_off
+#       entity_id: automation.turn_off_master_lights
+
+- id: 'micube_toggle_master'
+  alias: MiCube Toggle Master
+  description: ''
+  use_blueprint:
+    path: Mikkelmoeller/aqara-magic-cube-zha-51-actions.yaml
+    input:
+      flip_180: true
+      cube_flip_180:
+      - service: light.toggle
+        data: {}
+        target:
+          entity_id: light.master_lights
+      remote: 71101203d390d0827bcfe7875186373a
+
+
+- id: prevent_overcharging_kasa
+  alias: 'Prevent overcharging Kasa'
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.smart_wifi_current_consumption
+      below: 2
+      for: '00:05:00'
+  condition:
+    - condition: state
+      entity_id: switch.smart_wifi
+      state: 'on'
+  action:
+     service: switch.turn_off
+     target:
+       entity_id: switch.smart_wifi
+
+- id: prevent_overcharging_kasa_3
+  alias: 'Prevent overcharging Kasa_3'
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.kasa_plug_3_current_consumption
+      below: 1
+      for: '00:05:00'
+  condition:
+    - condition: state
+      entity_id: switch.kasa_plug_3
+      state: 'on'
+  action:
+     service: switch.turn_off
+     target:
+       entity_id: switch.kasa_plug_3
+
+- id: prevent_overcharging_wemo
+  alias: 'Prevent overcharging wemo'
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.wemoinsight_current_power
+      below: 2
+      for: '00:05:00'
+  condition:
+    - condition: state
+      entity_id: switch.wemoinsight
+      state: 'on'
+  action:
+     service: switch.turn_off
+     target:
+       entity_id: switch.wemoinsight
+
+
+- id: prevent_hvac_failure_2
+  alias: 'Prevent HVAC Failure 2'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.master_thermostat
+      to: 'cooling'
+      for: '00:03:00'
+    - platform: state
+      entity_id:
+        - sensor.master_thermostat
+      to: 'heating'
+      for: '00:03:00'
+  condition:
+    - condition: template
+      value_template: "{{ trigger.to_state.state == 'heating' and states('sensor.temperature_158d0001a35ba5')|int > 50 }}"
+  action:
+    - service: logbook.log
+      data:
+        name: "Master vent: "
+        message: "Vent Temp is {{ states('sensor.temperature_158d0001a35ba5') }} and pressure is {{ states('sensor.pressure_158d0001a35ba5') }}. Temp efficiency is {{ states('sensor.master_temp_change') }} min/deg."
+
+- id: notify_if_living_room_hvac_not_working
+  alias: 'Notify if living room HVAC not working'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.downstairs_thermostat
+      to: 'cooling'
+      for: '00:05:00'
+    - platform: state
+      entity_id:
+        - sensor.downstairs_thermostat
+      to: 'heating'
+      for: '00:05:00'
+  condition:
+    condition: or
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.state == 'heating' and states('sensor.vent')|int < 80 }}"
+      - condition: template
+        value_template: "{{ trigger.to_state.state == 'cooling' and states('sensor.vent')|int > 70 }}"
+  action:
+    - service: logbook.log
+      data:
+        name: "Living Room Vent: "
+        message: "Thermostat is {{ trigger.to_state.state }} for the last 5 minutes. Downstairs temp efficiency is {{ states('sensor.downstairs_temp_change') }} min/deg. Current vent temp is {{ states('sensor.vent') }}."
+    - service: notify.mobile_app_alokphone
+      data:
+        message: >
+          Check Master Thermostat
+        data:
+          subtitle: "Downstairs thermostat {{ trigger.to_state.state }} for 5 minutes. Temp efficiency is {{ states('sensor.downstairs_temp_change') }} min/deg."
+          push:
+            badge: 0
+
+- id: notify_if_master_room_hvac_not_working
+  alias: 'Notify if master room HVAC not working'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.master_thermostat
+      to: 'cooling'
+      for: '00:03:00'
+    - platform: state
+      entity_id:
+        - sensor.master_thermostat
+      to: 'heating'
+      for: '00:03:00'
+  condition:
+    condition: or
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.state == 'heating' and states('sensor.master_vent')|int < 80 }}"
+      - condition: template
+        value_template: "{{ trigger.to_state.state == 'cooling' and states('sensor.master_vent')|int > 70 }}"
+  action:
+    - service: logbook.log
+      data:
+        name: "Master Room Vent: "
+        message: "Temp is {{ states('sensor.master_vent') }}. Temp efficiency is {{ states('sensor.master_temp_change') }} min/deg."
+    - service: notify.mobile_app_alokphone
+      data:
+        message: >
+          Check Master Thermostat
+        data:
+          subtitle: "Master thermostat {{ trigger.to_state.state }} for 3 minutes. Temp efficiency is {{ states('sensor.master_temp_change') }} min/deg."
+          push:
+            badge: 0
+
+- id: check_ubuntarr_public_ip
+  alias: 'Notify on UbuntArr public IP change'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.deluge_external_ip
+  condition:
+    - condition: template
+      value_template: '{{ trigger.to_state.state == "104.191.117.2" }}'
+  action:
+    - service: notify.mobile_app_alokphone2
+      data:
+        message: "Check VPN"
+        data:
+          subtitle: "UbuntArr IP changed to {{ trigger.to_state.state }}"
+          push:
+            badge: 0
+    - service: rest_command.stop_deluge_arr
+
+- id: ensure_room_assistant_nodes_on
+  alias: 'Ensure Room Assistant devices are on'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.master_cluster_size
+        - sensor.study_cluster_size
+        - sensor.livingroom_cluster_size
+      to: "unavailable"
+  action:
+    - service: notify.mobile_app_alokphone
+      data:
+        message: "RoomAssistant {{ trigger.to_state.name.split(' ')[0]|capitalize }} is offline."
+        data:
+          subtitle: "Check Room Assistant"
+          push:
+            badge: 0
+
+- id: roomassistant_cluster_online
+  alias: 'Room Assistant cluster back online'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.master_cluster_size
+        - sensor.study_cluster_size
+        - sensor.livingroom_cluster_size
+      from: "unavailable"
+  action:
+    - service: notify.mobile_app_alokphone
+      data:
+        message: "RoomAssistant {{ trigger.to_state.name.split(' ')[0]|capitalize }} is online"
+        data:
+          subtitle: "{{ 'All' if trigger.to_state.state == '3' else trigger.to_state.state }} clusters working."
+          push:
+            badge: 0
+
+# - id: sunroom_lights_on
+#   alias: 'Turn on Sunroom lights on motion'
+#   initial_state: 'on'
+#   trigger:
+#     - platform: state
+#       entity_id: binary_sensor.sunroom_motion_3
+#       from: 'off'
+#       to: 'on'
+#   condition:
+#     - condition: state
+#       entity_id: sun.sun
+#       state: 'below_horizon'
+#     - condition: state
+#       entity_id: light.sunroom_lights
+#       state: 'off'
+#   action:
+#     - service: light.turn_on
+#       data:
+#         entity_id: light.sunroom_lights
+#         #brightness: 255
+#         effect: Read
+#         #rgb_color: [255, 177, 109]
+
+# - id: sunroom_lights_off
+#   alias: 'Turn off Sunroom lights after no motion'
+#   initial_state: 'on'
+#   trigger:
+#     - platform: state
+#       entity_id: binary_sensor.sunroom_motion_3
+#       from: 'on'
+#       to: 'off'
+#       for:
+#         minutes: 5
+#   condition:
+#     - condition: state
+#       entity_id: light.sunroom_lights
+#       state: 'on'
+#   action:
+#     - service: light.turn_off
+#       data:
+#         entity_id: light.sunroom_lights
+
+- id: sunroom_lights
+  alias: 'Control Sunroom lights based on motion'
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.sunroom_motion_3
+      from: 'off'
+      to: 'on'
+      id: 'motion_detected'
+    - platform: state
+      entity_id: binary_sensor.sunroom_motion_3
+      from: 'on'
+      to: 'off'
+      for:
+        minutes: 5
+      id: 'no_motion'
+  action:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: 'motion_detected'
+            # - condition: state
+            #   entity_id: sun.sun
+            #   state: 'below_horizon'
+            - condition: template
+              value_template: "{{ is_state('sun.sun', 'below_horizon') or (as_timestamp(state_attr('sun.sun', 'next_setting')) - as_timestamp(now()) < 2700 and as_timestamp(now()) - as_timestamp(state_attr('sun.sun', 'last_setting')) > 2700) }}"
+            - condition: state
+              entity_id: light.sunroom_lights
+              state: 'off'
+          sequence:
+            - service: light.turn_on
+              target:
+                entity_id: light.sunroom_lights
+              data:
+                effect: Default
+                brightness: 128
+            - service: light.turn_on
+              target:
+                entity_id: light.deck_floor
+        - conditions:
+            - condition: trigger
+              id: 'no_motion'
+            - condition: or
+              conditions:
+                - condition: state
+                  entity_id: light.sunroom_lights
+                  state: 'on'
+                - condition: state
+                  entity_id: light.deck_floor
+                  state: 'on'
+          sequence:
+            - service: light.turn_off
+              target:
+                entity_id:
+                - light.sunroom_lights
+                - light.deck_floor
+- id: set_master_occupancy
+  alias: 'Set Master Occupancy'
+  trigger:
+    - platform: state
+      entity_id:
+        - sensor.alok_ble_room
+        - sensor.rashmi_ble_room
+      to: ~
+  action:
+    - service: "input_boolean.turn_{{ 'on' if (states('sensor.alok_ble_room') == 'master' or states('sensor.rashmi_ble_room') == 'master') else 'off' }}"
+      target:
+        entity_id: input_boolean.master_occupied
+
+- id: deck_effects
+  alias: "Deck Effects"
+  trigger:
+    - platform: state
+      entity_id: input_boolean.deckeffects
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: >
+      data:
+          {%- if trigger.to_state.state == 'on' -%}
+            script.deck_color_loop
+          {%- else -%}
+            script.deck_stop_effects
+          {%- endif -%}
+
+- id: sunroom_effects
+  alias: "Sunroom Effects"
+  trigger:
+    - platform: state
+      entity_id: input_boolean.sunroomeffects
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: >
+      data:
+          {%- if trigger.to_state.state == 'on' -%}
+            script.sunroom_color_loop
+          {%- else -%}
+            script.sunroom_stop_effects
+          {%- endif -%}
+
+- id: close_garage_door_when_abode_is_home_or_away
+  alias: 'Close garage door when Abode is Home or Away'
+  condition:
+    - condition: state
+      entity_id: binary_sensor.garagedoor_2
+      state: 'on'
+    - condition: template
+      value_template: >
+        {%- if states.automation.close_garage_door_when_abode_is_home_or_away.attributes.last_triggered  -%}
+          {{(as_timestamp(now()) - as_timestamp(states.automation.close_garage_door_when_abode_is_home_or_away.attributes.last_triggered)) > 60}}
+        {%- else -%}
+          true
+        {%- endif -%}
+    - condition: or
+      conditions:
+       - condition: state
+         entity_id: input_select.abodestatus
+         state: 'armed_home'
+       - condition: state
+         entity_id: input_select.abodestatus
+         state: 'armed_away'
+  trigger:
+    - platform: time_pattern
+      minutes: '/5'
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.shelly_garage
+
+- id: turn_on_abode_updates
+  alias: 'Turn on Abode updates'
+  trigger:
+    - platform: event
+      event_type: ios.notification_action_fired
+      event_data:
+        actionName: ENABLE_ABODE_UPDATES
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id: input_boolean.abodeupdate
+
+- id: update_ubuntarr_ip
+  alias: Ubuntarr IP
+  trigger:
+    - platform: webhook
+      webhook_id: "ubuntarr_public_ip"
+      # local_only: true
+  action:
+    - service: logbook.log
+      data:
+        name: "UbuntaARR public IP: "
+        message: >
+          {{trigger.json.public_ip}}
+    - service: input_text.set_value
+      target:
+        entity_id: input_text.ubuntarr_public_ip
+      data:
+        value: '{{trigger.json.public_ip}}'
+- id: ifttt_test
+  alias: IFTTT Test
+  trigger:
+    platform: event
+    event_type: ifttt_webhook_received
+  action:
+    - service: logbook.log
+      data:
+        name: "IFTTT event: "
+        message: >
+          {{trigger.event.data}}
+
+- alias: 'Arlo snapshot'
+  trigger:
+    platform: event
+    event_type: xiaomi_aqara.movement
+    event_data:
+      entity_id: binary_sensor.vibration_158d0002a51fc2
+      movement_type: vibrate
+  action:
+    - service: camera.aarlo_request_snapshot_to_file
+      target:
+        entity_id: camera.aarlo_livingroom2
+      data:
+        filename: '/config/downloads/camera/arlo_{{ now().strftime("%d%h%Y_%H%M%S") }}.jpg'
+
+# Apple Watch related
+- alias: "iOS: Double Tap"
+  mode: queued
+  trigger:
+    platform: event
+    event_type: ios.action_fired
+    event_data:
+      actionName: "Double Tap"
+  action:
+    service: media_player.media_next_track
+    entity_id: media_player.family_room_2
+- alias: "Apple Watch: Skip Track"
+  mode: queued
+  trigger:
+    platform: event
+    event_type: ios.action_fired
+    event_data:
+      actionName: Skip Track
+  action:
+    service: media_player.media_next_track
+    entity_id: media_player.family_room_2
+- alias: "Apple Watch: temperature report"
+  mode: parallel
+  trigger:
+    platform: event
+    event_type: ios.action_fired
+    event_data:
+      actionName: Temperature report
+  action:
+    - variables:
+        iphone: >
+          notify.mobile_app_{{ trigger.event.data.sourceDeviceName.replace(' ', '_').replace("'", '_')|lower }}
+    - service: "{{ iphone }}"
+      data:
+        title: "Temperature"
+        message: >
+          Upstairs: {{ state_attr('climate.upstairs_homekit', 'temperature') }}°F
+          Living room: {{ state_attr('climate.downstairs_homekit', 'temperature') }}°F
+          Master: {{ state_attr('climate.master_homekit', 'temperature') }}°F
+          Outside: {{ state_attr('weather.home', 'temperature') }}°F
+
+# - alias: "Apple Watch: set lights"
+#   mode: parallel
+#   trigger:
+#     platform: event
+#     event_type: ios.action_fired
+#     event_data:
+#       actionName: Set lights
+#   action:
+#     - variables:
+#         iphone: >
+#           notify.mobile_app_{{ trigger.event.data.sourceDeviceName.replace(' ', '_').replace("'", '_')|lower }}
+#     - service: "{{ iphone }}"
+#       data:
+#         message: "Apple Watch: set lights"
+#         data:
+#           push:
+#             category: set_lights
+#     - wait_for_trigger:
+#         platform: event
+#         event_type: ios.notification_action_fired
+#         event_data:
+#           categoryName: set_lights
+#       timeout: "00:00:20"
+#       continue_on_timeout: false
+#     - variables:
+#         light: >
+#           {{
+#             {'MASTER': 'light.master_lights',
+#              'LIVING_ROOM': 'light.living_room_lights',
+#              'KITCHEN': 'light.kitchen',
+#             }[wait.trigger.event.data.actionName] }}
+#     - service: "{{ iphone }}"
+#       data:
+#         message: "Apple Watch: choose option"
+#         data:
+#           push:
+#             category: light_options
+#     - wait_for_trigger:
+#         platform: event
+#         event_type: ios.notification_action_fired
+#         event_data:
+#           categoryName: light_options
+#       timeout: "00:00:20"
+#       continue_on_timeout: false
+#     - variables:
+#         option: "{{ wait.trigger.event.data.actionName }}"
+#     - choose:
+#         - conditions: "{{ option == 'OFF' }}"
+#           sequence:
+#             service: light.turn_off
+#             data:
+#               entity_id: "{{ light }}"
+#         - conditions: "{{ option == 'ON' }}"
+#           sequence:
+#             service: light.turn_on
+#             data:
+#               entity_id: "{{ light }}"
+
+
+
+
+
+- alias: "Apple Watch: set lights"
+  mode: parallel
+  trigger:
+    platform: event
+    event_type: ios.action_fired
+    event_data:
+      actionName: "Set lights"
+  action:
+    - variables:
+        iphone: >
+          notify.mobile_app_{{ trigger.event.data.sourceDeviceName.replace(' ', '_').replace("'", '_')|lower }}
+        action_on: "{{ 'ON' }}"
+        action_off: "{{ 'OFF' }}"
+        action_master: "{{ 'MASTER' }}"
+        action_living_room: "{{ 'LIVING_ROOM' }}"
+        action_kitchen: "{{ 'KITCHEN' }}"
+    - service: "{{ iphone }}"
+      data:
+        message: "Choose Light"
+        data:
+          actions:
+            - action: "{{ action_master }}"
+              title: "Master"
+            - action: "{{ action_living_room }}"
+              title: "Living Room"
+            - action: "{{ action_kitchen }}"
+              title: "Kitchen"
+    - wait_for_trigger:
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: "{{ action_master }}"
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: "{{ action_living_room }}"
+        - platform: event
+          event_type: mobile_app_notification_action
+          event_data:
+            action: "{{ action_kitchen }}"
+    - choose:
+        - conditions: "{{ wait.trigger.event.data.action == action_master }}"
+          sequence:
+            - variables:
+                lights:
+                  - light.master_lights
+            - service: "{{ iphone }}"
+              data:
+                message: "Choose option"
+                data:
+                  actions:
+                    - action: "{{ action_on }}"
+                      title: "Turn On"
+                    - action: "{{ action_off }}"
+                      title: "Turn Off"
+            - wait_for_trigger:
+                - platform: event
+                  event_type: mobile_app_notification_action
+                  event_data:
+                    action: "{{ action_on }}"
+                - platform: event
+                  event_type: mobile_app_notification_action
+                  event_data:
+                    action: "{{ action_off }}"
+            - choose:
+                - conditions: "{{ wait.trigger.event.data.action == action_on }}"
+                  sequence:
+                    - service: light.turn_on
+                      target:
+                        entity_id: "{{ lights }}"
+                - conditions: "{{ wait.trigger.event.data.action == action_off }}"
+                  sequence:
+                    - service: light.turn_off
+                      target:
+                        entity_id: "{{ lights }}"
+
+        - conditions: "{{ wait.trigger.event.data.action == action_living_room }}"
+          sequence:
+            - variables:
+                lights:
+                  - light.living_room_lights
+            - service: "{{ iphone }}"
+              data:
+                message: "Choose option"
+                data:
+                  actions:
+                    - action: "{{ action_on }}"
+                      title: "Turn On"
+                    - action: "{{ action_off }}"
+                      title: "Turn Off"
+            - wait_for_trigger:
+                - platform: event
+                  event_type: mobile_app_notification_action
+                  event_data:
+                    action: "{{ action_on }}"
+                - platform: event
+                  event_type: mobile_app_notification_action
+                  event_data:
+                    action: "{{ action_off }}"
+            - choose:
+                - conditions: "{{ wait.trigger.event.data.action == action_on }}"
+                  sequence:
+                    - service: light.turn_on
+                      target:
+                        entity_id: "{{ lights }}"
+                - conditions: "{{ wait.trigger.event.data.action == action_off }}"
+                  sequence:
+                    - service: light.turn_off
+                      target:
+                        entity_id: "{{ lights }}"
+        - conditions: "{{ wait.trigger.event.data.action == action_kitchen }}"
+          sequence:
+            - variables:
+                lights:
+                  - light.kitchen
+            - service: "{{ iphone }}"
+              data:
+                message: "Choose option"
+                data:
+                  actions:
+                    - action: "{{ action_on }}"
+                      title: "Turn On"
+                    - action: "{{ action_off }}"
+                      title: "Turn Off"
+            - wait_for_trigger:
+                - platform: event
+                  event_type: mobile_app_notification_action
+                  event_data:
+                    action: "{{ action_on }}"
+                - platform: event
+                  event_type: mobile_app_notification_action
+                  event_data:
+                    action: "{{ action_off }}"
+            - choose:
+                - conditions: "{{ wait.trigger.event.data.action == action_on }}"
+                  sequence:
+                    - service: light.turn_on
+                      target:
+                        entity_id: "{{ lights }}"
+                - conditions: "{{ wait.trigger.event.data.action == action_off }}"
+                  sequence:
+                    - service: light.turn_off
+                      target:
+                        entity_id: "{{ lights }}"
+
+
+
+
+
+
+- alias: "Apple Watch: set network"
+  mode: parallel
+  trigger:
+    platform: event
+    event_type: ios.action_fired
+    event_data:
+      actionName: Set network
+  action:
+    - variables:
+        iphone: >
+          notify.mobile_app_{{ trigger.event.data.sourceDeviceName.replace(' ', '_').replace("'", '_')|lower }}
+    - service: "{{ iphone }}"
+      data:
+        message: "Apple Watch: set network"
+        data:
+          push:
+            category: set_network
+    - wait_for_trigger:
+        platform: event
+        event_type: ios.notification_action_fired
+        event_data:
+          categoryName: set_network
+      timeout: "00:00:20"
+      continue_on_timeout: false
+    - variables:
+        device: >
+          {{
+            {'RISHAANFIREHD': 'switch.firehd_rishaan',
+             'ARNAV_IPAD': 'switch.my_ipad',
+             'LENOVO': 'switch.lenovohome',
+             'TOSHIBA_AIO': 'switch.toshibaaio',
+             'SAMMY_TV': 'switch.samsungtv',
+            }[wait.trigger.event.data.actionName] }}
+    - service: "{{ iphone }}"
+      data:
+        message: "Apple Watch: choose option"
+        data:
+          push:
+            category: device_options
+    - wait_for_trigger:
+        platform: event
+        event_type: ios.notification_action_fired
+        event_data:
+          categoryName: device_options
+      timeout: "00:00:20"
+      continue_on_timeout: false
+    - variables:
+        option: "{{ wait.trigger.event.data.actionName }}"
+    - choose:
+        - conditions: "{{ option == 'OFF' }}"
+          sequence:
+            service: switch.turn_off
+            target:
+              entity_id: "{{ device }}"
+        - conditions: "{{ option == 'ON' }}"
+          sequence:
+            service: switch.turn_on
+            target:
+              entity_id: "{{ device }}"
+
+- id: '16509132542337'
+  alias: Frigate Notification - Porch
+  description: ''
+  use_blueprint:
+    path: hunterjm/frigate_0.10_notification.yaml
+    input:
+      camera: porch
+      notify_device: 10fe03d9d008cc611811db7d8edcdd21
+      base_url: https://media.aloksaboo.com
+      update_thumbnail: true
+      zone_filter: true
+      presence_filter: group.parents
+      labels:
+        - person
+        - vehicle
+        - animal
+      zones:
+        - frontyard
+        - frontyard_driveway
+# - id: '165095442337'
+#   alias: Frigate Notification - Driveway
+#   description: ''
+#   use_blueprint:
+#     path: hunterjm/frigate_0.10_notification.yaml
+#     input:
+#       camera: driveway
+#       notify_device: 10fe03d9d008cc611811db7d8edcdd21
+#       base_url: https://media.aloksaboo.com
+#       update_thumbnail: true
+#       zone_filter: true
+#       labels:
+#         - person
+#         - vehicle
+#       presence_filter: group.parents
+#       zones:
+#         - Driveway
+#         - driveway_yard
+
+- id: '1700404396678'
+  alias: Driveway_frigate_notifications
+  description: ''
+  use_blueprint:
+    path: SgtBatten/Stable.yaml
+    input:
+      camera: camera.driveway_2
+      notify_device: 10fe03d9d008cc611811db7d8edcdd21
+      base_url: https://media.aloksaboo.com
+      update_thumbnail: true
+      ios_live_view: true
+      zone_filter: true
+      zones:
+        - Driveway
+        - driveway_yard
+      presence_filter: group.parents
+
+- id: '165095442338'
+  alias: Frigate Notification - Pergola
+  description: ''
+  use_blueprint:
+    path: hunterjm/frigate_0.10_notification.yaml
+    input:
+      camera: pergola
+      notify_device: 10fe03d9d008cc611811db7d8edcdd21
+      base_url: https://media.aloksaboo.com
+      update_thumbnail: true
+      zone_filter: true
+      labels:
+        - person
+        - vehicle
+      presence_filter: group.parents
+- id: '165095442337'
+  alias: Frigate Notification - Sunroom
+  description: ''
+  use_blueprint:
+    path: hunterjm/frigate_0.10_notification.yaml
+    input:
+      camera: sunroom
+      notify_device: 10fe03d9d008cc611811db7d8edcdd21
+      base_url: https://media.aloksaboo.com
+      update_thumbnail: true
+      zone_filter: true
+      labels:
+        - person
+        - vehicle
+      presence_filter: group.parents
+- id: '17003593711'
+  alias: Sunroom ColorLoop
+  description: 'Sunroom Colorloop'
+  use_blueprint:
+    path: arsaboo/Color_Loop.yaml
+    input:
+      cl_light:
+        entity_id: light.sunroom_lights
